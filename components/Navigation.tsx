@@ -1,4 +1,5 @@
 'use client';
+import { preferences } from './preferences';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Menu, X, Box, Sun, Moon, Monitor, Copy, Check, Clock3 } from 'lucide-react';
@@ -21,7 +22,28 @@ export function Logo() {
 }
 export function Nav({ route }: { route: string }) {
     const [open, setOpen] = useState(false),
+        [section, setSection] = useState(''),
         [theme, setTheme] = useState('light');
+    useEffect(() => {
+        if (route) return;
+        const sections = pages.map((id) => document.getElementById(id));
+        const updateSection = () => {
+            const atEnd =
+                window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            const current = sections.findLast(
+                (el) =>
+                    el && el.getBoundingClientRect().top <= Math.max(110, window.innerHeight / 4),
+            );
+            setSection(atEnd ? 'contact' : (current?.id ?? ''));
+        };
+        updateSection();
+        window.addEventListener('scroll', updateSection, { passive: true });
+        window.addEventListener('resize', updateSection);
+        return () => {
+            window.removeEventListener('scroll', updateSection);
+            window.removeEventListener('resize', updateSection);
+        };
+    }, [route]);
     useEffect(() => {
         setTheme(document.documentElement.dataset.theme || 'light');
         const close = (e: KeyboardEvent) => {
@@ -42,8 +64,14 @@ export function Nav({ route }: { route: string }) {
                     {pages.map((x) => (
                         <Link
                             key={x}
-                            aria-current={route.split('/')[0] === x ? 'page' : undefined}
-                            href={'/' + x}
+                            aria-current={
+                                route.split('/')[0] === x
+                                    ? 'page'
+                                    : !route && section === x
+                                      ? 'location'
+                                      : undefined
+                            }
+                            href={route ? '/' + x : '#' + x}
                             onClick={() => setOpen(false)}
                         >
                             {x}
@@ -60,7 +88,7 @@ export function Nav({ route }: { route: string }) {
                         className="circle-btn"
                         onClick={() => {
                             document.documentElement.dataset.theme = next;
-                            localStorage.setItem('theme', next);
+                            preferences.setItem('theme', next);
                             setTheme(next);
                         }}
                     >

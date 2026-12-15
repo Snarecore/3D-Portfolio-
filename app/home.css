@@ -1,0 +1,749 @@
+/* The landing page shares the typography and theme tokens with the detail pages. */
+.flight-path {
+    color: var(--orange);
+    position: absolute;
+    top: 5%;
+    left: 65%;
+    width: 46%;
+    pointer-events: none;
+    transform: rotate(-7deg);
+}
+.hero-socials,
+.drag-hint a,
+.hero-socials a,
+.stack-strip a,
+.island-link,
+.pastimes,
+.pastimes span,
+.email-line,
+.email-line a,
+.social-list a,
+.archive-row,
+.archive-row a,
+.play-controls,
+.play-controls button,
+.chapter-heading,
+.postcard h3,
+.portrait figcaption {
+    display: flex;
+    align-items: center;
+}
+.hero-socials {
+    gap: 6px;
+    padding-left: 16px;
+    margin-left: 14px;
+    border-left: 1px solid var(--line);
+    color: var(--ink);
+}
+.hero-socials a {
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+}
+.drag-hint a {
+    gap: 7px;
+    font-weight: 620;
+    color: var(--ink);
+}
+.stack-strip {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 55%, var(--bg));
+}
+.stack-strip > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: clamp(19px, 1.8vw, 29px);
+}
+.stack-strip a {
+    font-weight: 680;
+    font-size: clamp(16px, 1.38vw, 22px);
+    letter-spacing: -0.045em;
+    gap: 0.5em;
+    padding-block: 5px;
+    color: color-mix(in srgb, var(--ink) 78%, var(--bg));
+}
+.stack-strip svg {
+    font-size: 1.52em;
+}
+.chapter {
+    --space: clamp(72px, 6.6vw, 108px);
+    padding-block: var(--space);
+}
+.chapter h2 {
+    font-size: clamp(45px, 4.65vw, 76px);
+    letter-spacing: -0.066em;
+    line-height: 1.05;
+}
+.chapter h2 em,
+.portrait figcaption {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-weight: 460;
+    font-style: italic;
+    letter-spacing: -0.062em;
+}
+.archive h2,
+.study h2 {
+    font-size: clamp(32px, 3.7vw, 60px);
+}
+.chapter small {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--muted);
+}
+.chapter p {
+    font-size: clamp(16px, 1.25vw, 19px);
+    text-wrap: pretty;
+    margin-top: 20px;
+}
+.chapter-heading,
+.postcard h3,
+.portrait figcaption,
+.play-controls,
+.social-list a {
+    justify-content: space-between;
+    gap: 16px;
+}
+.chapter-heading {
+    margin-bottom: clamp(32px, 3.1vw, 50px);
+}
+.chapter-heading a {
+    align-self: end;
+    padding-block: 7px;
+}
+.postcards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.3vw, 36px);
+}
+.postcards > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+.postcard {
+    display: block;
+    flex: 1;
+    width: 100%;
+}
+.landscape {
+    border-radius: 15px;
+    width: 100%;
+    height: auto;
+    transition:
+        transform 0.35s,
+        box-shadow 0.35s;
+}
+.postcard:hover .landscape {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 26px -16px #1b322c60;
+}
+.postcard h3 {
+    margin-top: 24px;
+    font-size: clamp(24px, 2.1vw, 34px);
+}
+.postcard p {
+    font-size: clamp(15px, 1.14vw, 17px);
+    margin: 12px 0 20px;
+}
+.island-link {
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.postcard h3 svg,
+.island-link svg:last-child {
+    transition: transform 0.25s;
+}
+.island-link svg:first-child {
+    color: var(--orange);
+}
+.postcard:hover svg:not(.landscape),
+.island-link:hover svg:last-child {
+    transform: translate(3px, -3px);
+}
+.split-layout {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(36px, 7vw, 112px);
+}
+.workshop,
+.reach {
+    --ink: #fffaf0;
+    --muted: #c8d6d1;
+    --orange: #ff9063;
+    --line: #47615c;
+    --tint: #26443f;
+    color: var(--ink);
+    background-color: #102e2b;
+}
+.workshop {
+    background-image: radial-gradient(#c4e4ce17 1px, transparent 1px);
+    background-size: 21px 21px;
+}
+.workshop .buttons {
+    margin-top: 32px;
+    gap: 24px;
+}
+.playground .partition {
+    height: clamp(330px, 26vw, 410px);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.playground .split {
+    border: 0;
+    background-clip: padding-box;
+}
+.playground .split:has(> .split) {
+    gap: 5px;
+}
+.playground .split > div:not(.split) {
+    gap: 4px;
+    justify-content: center;
+}
+.playground .split button {
+    width: 32px;
+    height: 32px;
+    font: 15px var(--mono);
+    background: #fffafa99;
+    border-radius: 50%;
+}
+.playground .split button:hover {
+    color: #fff;
+    background: #12372f;
+}
+.play-controls {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+.play-controls button {
+    gap: 8px;
+    font-weight: 640;
+    color: var(--ink);
+    padding-block: 6px;
+}
+.archive-row {
+    border-top: 1px solid var(--line);
+    gap: 6%;
+}
+.archive-row a:first-child {
+    display: grid;
+    grid-template-columns: 50px 1.3fr 1fr 1fr auto;
+    flex: 1;
+    gap: clamp(14px, 2vw, 32px);
+    padding-block: 20px;
+}
+.archive-row img {
+    width: 48px;
+    height: 48px;
+    background: white;
+    object-fit: contain;
+    border-radius: 10px;
+    padding: 4px;
+}
+.archive-row h3 {
+    font-size: clamp(20px, 1.7vw, 28px);
+}
+.archive-row span {
+    color: var(--muted);
+    font-size: 15px;
+}
+.archive-row a:last-child {
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    padding-block: 10px;
+}
+.career,
+.study {
+    border-top: 1px solid var(--line);
+    align-items: start;
+}
+.career .btn {
+    margin-top: 28px;
+}
+.job-list details {
+    border-bottom: 1px solid var(--line);
+}
+.job-list summary {
+    position: relative;
+    padding: 28px 38px 28px 0;
+    list-style: none;
+}
+.job-list details:first-child summary {
+    padding-top: 0;
+}
+.job-list small {
+    margin-bottom: 10px;
+}
+.job-list summary p {
+    font-size: 16px;
+    margin-top: 8px;
+}
+.job-list summary svg {
+    position: absolute;
+    right: 0;
+    top: calc(50% - 12px);
+    transition: transform 0.25s;
+}
+.job-list details[open] summary svg {
+    transform: rotate(45deg);
+    color: var(--orange);
+}
+.job-list details > p {
+    font-size: 16px;
+    margin: -8px 0 14px;
+    max-width: 60ch;
+}
+.job-list details > div {
+    font-size: 14px;
+    margin-bottom: 28px;
+    font-weight: 600;
+}
+.job-list a {
+    margin-top: 28px;
+}
+.toolkit {
+    background: var(--tint);
+}
+.tool-row {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    gap: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+    padding-top: 34px;
+}
+.tool-row + .tool-row {
+    margin-top: 36px;
+}
+.tool-row ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 22px;
+}
+.tool-row li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--ink);
+    line-height: 1.35;
+    font-weight: 640;
+    font-size: 17px;
+}
+.tool-row svg {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.tool-row span {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 420;
+    margin-top: 3px;
+}
+.portrait {
+    grid-template-columns: 0.9fr 1.1fr;
+}
+.portrait figure {
+    position: relative;
+    width: min(84%, 395px);
+    justify-self: center;
+    background: #fffef6;
+    box-shadow:
+        0 4px 10px #102e2b12,
+        0 18px 40px #102e2b12;
+    transform: rotate(-4deg);
+    padding: 14px;
+    border: 1px solid #e9eadf;
+}
+.portrait img {
+    aspect-ratio: 1/1.08;
+    object-fit: cover;
+    object-position: 50% 15%;
+    width: 100%;
+}
+.portrait figcaption {
+    color: #1a3931;
+    font-size: 22px;
+    letter-spacing: -0.04em;
+    padding: 18px 8px 6px;
+}
+.postmark {
+    position: absolute;
+    color: #c54520;
+    bottom: 5px;
+    right: -28px;
+    transform: rotate(13deg);
+    width: 36%;
+}
+.pastimes {
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-block: 24px 32px;
+}
+.pastimes span {
+    gap: 8px;
+    font-weight: 560;
+    font-size: 15px;
+}
+.pastimes svg,
+.study svg {
+    color: var(--orange);
+    width: 21px;
+}
+.study > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7vw;
+    margin-top: clamp(36px, 3.5vw, 58px);
+}
+.study > div > div {
+    position: relative;
+    padding-left: 42px;
+}
+.study svg {
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 25px;
+}
+.study small {
+    margin-bottom: 12px;
+}
+.study p {
+    font-size: 16px;
+    margin-top: 12px;
+    max-width: 52ch;
+}
+.reach > div {
+    display: grid;
+    grid-template-columns: 1fr 22% auto;
+    gap: 7%;
+    align-items: center;
+}
+.reach h2 {
+    font-size: clamp(75px, 8vw, 128px);
+}
+.email-line {
+    gap: 18px;
+    margin: 18px 0 30px;
+}
+.email-line a {
+    gap: 10px;
+    font-size: clamp(21px, 2.35vw, 38px);
+    letter-spacing: -0.04em;
+}
+.social-list a {
+    padding-block: 13px;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+}
+.reach > div > a {
+    align-self: start;
+}
+.hero-socials a:hover,
+.stack-strip a:hover,
+.island-link:hover,
+.archive-row a:hover,
+.job-list summary:hover,
+.reach a:hover,
+.play-controls button:hover {
+    color: var(--orange);
+}
+@media (max-width: 1050px) {
+    .tool-row {
+        grid-template-columns: 1fr;
+    }
+    .split-layout {
+        gap: 5%;
+        grid-template-columns: 0.87fr 1.13fr;
+    }
+    .archive-row {
+        gap: 4%;
+    }
+    .archive-row a:first-child {
+        grid-template-columns: 48px 1.2fr 1fr auto;
+    }
+    .archive-row span:first-of-type {
+        display: none;
+    }
+    .chapter h2 {
+        font-size: 4.95vw;
+    }
+    .reach h2 {
+        font-size: 9vw;
+    }
+    .hero-socials {
+        gap: 1px;
+        padding-left: 8px;
+        margin-left: 6px;
+    }
+    .portrait figure {
+        width: 91%;
+    }
+}
+@media (min-width: 761px) and (max-width: 870px) {
+    .hero .intro h1 {
+        font-size: 6.25vw;
+    }
+    .flight-path {
+        left: 71%;
+        width: 38%;
+    }
+    .stack-strip a {
+        font-size: 15px;
+    }
+    .postcard h3 {
+        font-size: 22px;
+    }
+    .tool-row li {
+        gap: 10px;
+    }
+    .tool-row span {
+        font-size: 13px;
+    }
+    .workshop .buttons {
+        gap: 16px;
+    }
+}
+@media (max-width: 760px) {
+    .flight-path {
+        width: min(36%, 174px);
+        left: min(64%, 340px);
+        top: 4%;
+    }
+    .hero .location {
+        margin-top: 18px;
+        gap: 6px;
+    }
+    .stack-strip > div {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        row-gap: 12px;
+        padding-block: 20px;
+    }
+    .stack-strip a {
+        font-size: clamp(13px, 3.6vw, 17px);
+    }
+    .chapter {
+        --space: 56px;
+    }
+    .chapter h2 {
+        font-size: clamp(33px, 8.85vw, 50px);
+    }
+    .chapter-heading {
+        margin-bottom: 26px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .chapter-heading a {
+        font-size: 13px;
+        gap: 4px;
+        padding-block: 4px;
+    }
+    .chapter small {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+    .chapter p {
+        margin-top: 15px;
+    }
+    .postcards,
+    .split-layout,
+    .study > div {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .postcard h3 {
+        margin-top: 18px;
+        font-size: 26px;
+    }
+    .postcard p {
+        margin: 10px 0 14px;
+        font-size: 16px;
+    }
+    .landscape {
+        width: 100%;
+    }
+    .workshop .buttons {
+        margin-top: 22px;
+        gap: 24px;
+    }
+    .playground .partition {
+        height: 300px;
+    }
+    .playground .split button {
+        width: 29px;
+        height: 29px;
+        font-size: 14px;
+    }
+    .play-controls {
+        font-size: 12px;
+        margin-top: 10px;
+        gap: 10px;
+    }
+    .play-controls button {
+        gap: 5px;
+    }
+    .archive-row a:first-child {
+        grid-template-columns: 40px 1fr;
+        column-gap: 12px;
+        row-gap: 5px;
+        padding-block: 18px;
+    }
+    .archive-row a:first-child span:nth-of-type(2) {
+        display: none;
+    }
+    .archive-row img {
+        grid-row: span 2;
+        width: 40px;
+        height: 40px;
+    }
+    .archive-row span {
+        font-size: 13px;
+    }
+    .archive-row a:last-child {
+        font-size: 13px;
+        gap: 4px;
+    }
+    .archive-row h3 {
+        font-size: 19px;
+    }
+    .career .btn {
+        margin-top: 20px;
+    }
+    .job-list summary {
+        padding-block: 22px;
+    }
+    .job-list summary p {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+    .job-list details > p {
+        font-size: 15px;
+    }
+    .tool-row {
+        padding-top: 24px;
+    }
+    .tool-row ul {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 12px;
+    }
+    .tool-row li {
+        font-size: 15px;
+        align-items: start;
+        gap: 10px;
+    }
+    .tool-row svg {
+        width: 21px;
+        height: 21px;
+    }
+    .tool-row span {
+        font-size: 12px;
+    }
+    .portrait figure {
+        width: min(84%, 340px);
+    }
+    .postmark {
+        right: -17px;
+    }
+    .portrait figcaption {
+        font-size: 19px;
+        padding: 13px 2px 1px;
+    }
+    .portrait {
+        gap: 50px;
+    }
+    .pastimes {
+        gap: 16px;
+        margin: 18px 0 24px;
+    }
+    .pastimes span {
+        gap: 6px;
+        font-size: 14px;
+    }
+    .study > div > div {
+        padding-left: 36px;
+    }
+    .study p {
+        margin-top: 8px;
+    }
+    .reach > div {
+        grid-template-columns: 1fr auto;
+        gap: 30px 0;
+    }
+    .reach h2 {
+        font-size: clamp(54px, 14vw, 78px);
+    }
+    .reach > div > div:first-child {
+        grid-column: 1/-1;
+        grid-row: 1;
+    }
+    .reach > div > a {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        margin-top: 6px;
+    }
+    .email-line {
+        gap: 12px;
+        margin: 16px 0 20px;
+    }
+    .email-line a {
+        gap: 6px;
+        font-size: clamp(18px, 5.55vw, 29px);
+    }
+    .email-line svg {
+        width: 18px;
+    }
+    .social-list {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 25px;
+    }
+    .social-list a {
+        font-size: 16px;
+    }
+}
+@media (max-width: 375px) {
+    .hero-socials {
+        padding-left: 4px;
+        margin-left: 0;
+    }
+    .hero-socials a {
+        width: 28px;
+    }
+    .location b {
+        margin-inline: 2px;
+    }
+    .portrait figcaption {
+        font-size: 16px;
+    }
+    .archive-row h3 {
+        font-size: 16px;
+    }
+    .archive-row a:first-child {
+        grid-template-columns: 32px 1fr;
+        column-gap: 8px;
+    }
+    .archive-row span {
+        font-size: 11px;
+    }
+    .tool-row li {
+        flex-direction: column;
+    }
+    .play-controls {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 420px) {
+    .portrait .postmark {
+        right: -14px;
+    }
+}

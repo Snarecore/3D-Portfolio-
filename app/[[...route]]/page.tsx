@@ -1,35 +1,24 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
     ArrowUpRight,
     ArrowRight,
     ArrowLeft,
     MapPin,
-    Download,
     Box,
-    ArrowDownRight,
     Plus,
     Mail,
     Phone,
-    Layers,
-    MoveRight,
-    ChevronRight,
+    Images,
 } from 'lucide-react';
-import {
-    pages,
-    profile,
-    projects,
-    work,
-    skills,
-    filters,
-    slugRoutes,
-    name,
-    Project,
-} from '../../content';
+import { profile, projects, work, skills, filters, slugRoutes, name, Project } from '../../content';
 import { Nav, Logo, Clock, CopyEmail } from '../../components/Navigation';
+import { Home, CV } from '../../components/Home';
 import World from '../../components/World';
 import Arrival from '../../components/Arrival';
-import { Demo, Gallery } from '../../components/Demo';
+import { Demo } from '../../components/Demo';
+import { Gallery } from '../../components/Gallery';
 type Props = { params: Promise<{ route?: string[] }> };
 export function generateStaticParams() {
     return ['', ...slugRoutes].map((path) => ({ route: path ? path.split('/') : [] }));
@@ -47,29 +36,22 @@ export async function generateMetadata({ params }: Props) {
           }
         : {};
 }
-function CV() {
-    return (
-        <a
-            className="btn outline-btn"
-            href={profile.resume}
-            download="Kazi-Ziaur-Rahman-Majba-CV.pdf"
-        >
-            <Download />
-            Download CV
-        </a>
-    );
-}
 function Cards({ items }: { items: Project[] }) {
     return (
         <div className="cards">
             {items.map((p) => (
                 <Link href={'/projects/' + p.slug} className="card" key={p.slug}>
-                    <div className="art" style={{ background: p.color }}>
-                        <div className="art-lines" />
-                        <div className="art-logo">
-                            <img src={p.image} alt="" />
-                        </div>
-                        <span>{('0' + (p.index + 1)).slice(-2)}</span>
+                    <div className="screen-cover">
+                        <Image
+                            src={p.screens[0].src}
+                            alt={p.screens[0].caption}
+                            width={1440}
+                            height={934}
+                            sizes="(max-width:560px) 90vw, (max-width:870px) 45vw, 425px"
+                        />
+                        <span>
+                            <Images size={15} /> {p.screens.length}
+                        </span>
                     </div>
                     <div className="flex justify-between gap-4 items-center">
                         <h3>{p.title}</h3>
@@ -78,96 +60,12 @@ function Cards({ items }: { items: Project[] }) {
                     <p>
                         {p.tag} · {p.tech.slice(0, 2).join(' / ')}
                     </p>
+                    <span className="text-link">
+                        Read more <ArrowRight />
+                    </span>
                 </Link>
             ))}
         </div>
-    );
-}
-function Home() {
-    return (
-        <>
-            <section className="hero">
-                <div className="contours" />
-                <div className="container-x hero-layout">
-                    <div className="intro">
-                        <div className="eyebrow">
-                            <i />
-                            {profile.role}
-                        </div>
-                        <h1>
-                            Kazi Ziaur
-                            <br />
-                            Rahman <em>Majba</em>
-                            <span>.</span>
-                        </h1>
-                        <p>{profile.bio}</p>
-                        <div className="buttons">
-                            <Link className="btn primary" href="/world">
-                                <Box />
-                                Explore in 3D
-                                <ArrowUpRight />
-                            </Link>
-                            <Link className="btn outline-btn" href="/projects">
-                                View projects <ArrowDownRight />
-                            </Link>
-                        </div>
-                        <div className="location">
-                            <MapPin size={16} />
-                            {profile.location}
-                            <b />
-                            <Clock />
-                        </div>
-                    </div>
-                    <div className="island-wrap">
-                        <World />
-                    </div>
-                </div>
-            </section>
-            <section className="container-x section" id="work">
-                <div className="section-heading">
-                    <h2>
-                        Selected work<span>.</span>
-                    </h2>
-                    <Link className="text-link" href="/projects">
-                        All projects (9) <ArrowRight />
-                    </Link>
-                </div>
-                <Cards items={projects.slice(0, 3)} />
-            </section>
-            <section className="container-x home-bio">
-                <img src="/majba.png" alt={name} />
-                <div>
-                    <small>About me</small>
-                    <h2>
-                        From mentoring students to building web apps<span>.</span>
-                    </h2>
-                    <p>
-                        I’ve taught web development, built healthcare tools and worked on e-commerce
-                        platforms. I like turning a designer’s first sketch into an interface that
-                        works on a phone as well as a desktop.
-                    </p>
-                    <Link className="text-link" href="/about">
-                        Read my story <ArrowRight />
-                    </Link>
-                </div>
-            </section>
-            <section className="container-x section">
-                <div className="section-heading">
-                    <h2>
-                        Experience<span>.</span>
-                    </h2>
-                    <CV />
-                </div>
-                <Timeline />
-            </section>
-            <section className="container-x cta">
-                <small>Get in touch</small>
-                <h2>Have a project in mind?</h2>
-                <Link href="/contact" className="btn primary">
-                    Let’s talk <ArrowUpRight />
-                </Link>
-            </section>
-        </>
     );
 }
 function Timeline() {
@@ -206,7 +104,7 @@ function ProjectPage({ p }: { p: Project }) {
             <div className="project-head">
                 <div>
                     <small>
-                        {p.category === 'industrial' ? 'Professional' : 'Personal'} / {p.tag}
+                        {p.category === 'industrial' ? 'Professional' : 'Independent'} / {p.tag}
                     </small>
                     <h1>
                         {p.title}
@@ -239,7 +137,7 @@ function ProjectPage({ p }: { p: Project }) {
                         )}
                     </div>
                 </div>
-                <Gallery project={p} />
+                <Gallery key={p.slug} title={p.title} screens={p.screens} />
             </div>
             <div className="project-info">
                 <div>
@@ -253,7 +151,7 @@ function ProjectPage({ p }: { p: Project }) {
                         <Box /> Visit the {p.place.toLowerCase()} in 3D
                     </Link>
                 </div>
-                <Demo project={p} />
+                <Demo key={p.slug} project={p} />
             </div>
             <div className="next-links">
                 <Link href={'/projects/' + prev.slug}>
@@ -363,14 +261,15 @@ function Standard({ path }: { path: string[] }) {
                             debugging, testing and refining layouts.
                         </p>
                         <p>
-                            My first role was mentoring students at Shikhbe Shobai. I then joined Code
-                            Prophet as a MERN stack developer before moving to Qligence Limited in
-                            Dhaka.
+                            My first role was mentoring students at Shikhbe Shobai. I then joined
+                            Code Prophet as a MERN stack developer before moving to Qligence Limited
+                            in Dhaka.
                         </p>
                         <h3>Education</h3>
                         <p>
                             BSc in Computer Science and Engineering, Green University of Bangladesh
-                            (2020–2024). I completed my HSC at Narail Govt. Victoria College in 2018.
+                            (2020–2024). I completed my HSC at Narail Govt. Victoria College in
+                            2018.
                         </p>
                         <h3>Research</h3>
                         <p>
@@ -426,18 +325,18 @@ function Standard({ path }: { path: string[] }) {
                     <h2>What stays on your device</h2>
                     <p>
                         This portfolio saves your theme, motion preference, visited island locations
-                        and fastest flight time in your browser. You can clear them in your browser’s
-                        site settings.
+                        and fastest flight time in your browser. You can clear them in your
+                        browser’s site settings.
                     </p>
                     <p>
-                        Project previews use sample data. They do not place orders, book appointments
-                        or send applications. This version does not include analytics or session
-                        recording.
+                        Project previews use sample data. They do not place orders, book
+                        appointments or send applications. This version does not include analytics
+                        or session recording.
                     </p>
                     <h3>External links</h3>
                     <p>
-                        When you open an external project or social profile, its own privacy practices
-                        apply.
+                        When you open an external project or social profile, its own privacy
+                        practices apply.
                     </p>
                     <Link className="text-link" href="/contact">
                         Contact Majba <ArrowRight />

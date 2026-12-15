@@ -137,7 +137,6 @@ nav,
 .location,
 .buttons,
 .eyebrow,
-.section-heading,
 .drag-hint,
 footer > div,
 .page-title,
@@ -301,7 +300,8 @@ nav a[aria-current]::after {
 }
 .intro p {
     font-size: clamp(17px, 1.33vw, 21px);
-    max-width: min(455px, 91%);
+    max-width: min(94%, 485px);
+    text-wrap: pretty;
     margin: 24px 0 29px;
     line-height: 1.59;
 }
@@ -347,7 +347,7 @@ nav a[aria-current]::after {
     gap: 8px;
     color: var(--muted);
     font-size: 14px;
-    margin-top: 33px;
+    margin-top: 26px;
 }
 .location b,
 .drag-hint b {
@@ -440,7 +440,6 @@ nav a[aria-current]::after {
 .section {
     padding-block: clamp(50px, 4.5vw, 82px);
 }
-.section-heading,
 .next-links {
     justify-content: space-between;
     gap: 16px;
@@ -466,59 +465,12 @@ nav a[aria-current]::after {
     grid-template-columns: repeat(3, 1fr);
     gap: 42px 24px;
 }
-.art {
-    aspect-ratio: 1.42;
-    border-radius: 21px;
-    overflow: hidden;
-    display: grid;
-    position: relative;
-    place-items: center;
-    isolation: isolate;
-}
-.art-lines {
-    position: absolute;
-    inset: 0;
-    background: repeating-radial-gradient(ellipse at 40% 106%, transparent 0 20px, #fff6 20px 21px);
-    transform: scale(1.54) rotate(-28deg);
-    mask-image: linear-gradient(33deg, #000, transparent 72%);
-    z-index: -1;
-}
-.art img {
-    width: 85%;
-    height: 85%;
-    object-fit: contain;
-}
-.art-logo {
-    display: grid;
-    place-items: center;
-    width: 39%;
-    aspect-ratio: 1;
-    border-radius: 24%;
-    background: white;
-    box-shadow:
-        0 2px 1px #fff8 inset,
-        0 14px 29px #242a231c;
-    transition: transform 0.4s;
-    overflow: hidden;
-}
-.art:hover .art-logo {
-    transform: scale(1.08) rotate(-3deg);
-}
-.art > span,
-.gallery > svg {
-    position: absolute;
-    top: 18px;
-    left: 20px;
-    color: #192921;
-    font: 13px var(--mono);
-}
 .card h3 {
     margin: 20px 0 6px;
 }
 .card p {
     font-size: 15px;
 }
-.home-bio,
 .bio-page,
 .project-head,
 .project-info {
@@ -527,16 +479,10 @@ nav a[aria-current]::after {
     gap: 8%;
     align-items: center;
 }
-.home-bio,
-.cta,
 .project-info {
     border-top: 1px solid var(--line);
     padding: 70px 0;
 }
-.home-bio {
-    border-bottom: 1px solid var(--line);
-}
-.home-bio img,
 .bio-page img {
     object-fit: cover;
     object-position: 50% 20%;
@@ -545,12 +491,9 @@ nav a[aria-current]::after {
     aspect-ratio: 1.12;
     border-radius: 22px;
 }
-.home-bio h2,
-.cta h2,
 .project-info h2 {
     margin: 18px 0 22px;
 }
-.home-bio p,
 article p,
 .detail p,
 .timeline p {
@@ -575,7 +518,6 @@ summary::-webkit-details-marker {
 }
 .timeline small,
 .inner small,
-.home-bio small,
 .project-info small,
 .project-head small {
     color: var(--muted);
@@ -694,10 +636,6 @@ article h3 {
 .project-info {
     align-items: start;
 }
-.gallery {
-    width: 100%;
-    aspect-ratio: 1.17;
-}
 .next-links {
     margin: 0;
     padding-top: 30px;
@@ -735,38 +673,6 @@ dialog::backdrop,
 .veil {
     background: #061e22a6;
     backdrop-filter: blur(5px);
-}
-.lightbox {
-    position: relative;
-    width: min(90vw, 900px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 65px 3%;
-    gap: 15px;
-}
-.gallery-img {
-    flex: 1;
-    overflow: auto;
-    max-height: 64vh;
-    background: white;
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    padding: 4%;
-}
-.gallery-img img {
-    width: 100%;
-    height: 45vh;
-    object-fit: contain;
-    transition: transform 0.24s;
-}
-.lightbox small {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
 }
 .demo {
     border: 1px solid var(--line);

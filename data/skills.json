@@ -1,0 +1,78 @@
+{
+  "technologies": [
+    {
+      "name": "JavaScript",
+      "description": "Core programming language"
+    },
+    {
+      "name": "TypeScript",
+      "description": "Typed JavaScript superset"
+    },
+    {
+      "name": "Node.js",
+      "description": "Runtime environment"
+    },
+    {
+      "name": "React",
+      "description": "Frontend library"
+    },
+    {
+      "name": "Next.js",
+      "description": "React framework"
+    },
+    {
+      "name": "Zustand",
+      "description": "State management"
+    },
+    {
+      "name": "HTML5",
+      "description": "Markup language"
+    },
+    {
+      "name": "CSS3",
+      "description": "Styling language"
+    },
+    {
+      "name": "Git",
+      "description": "Version control"
+    },
+    {
+      "name": "Firebase",
+      "description": "Backend services"
+    },
+    {
+      "name": "Tailwind CSS",
+      "description": "Utility-first CSS"
+    },
+    {
+      "name": "MongoDB",
+      "description": "NoSQL database"
+    }
+  ],
+  "tools": [
+    {
+      "name": "VS Code",
+      "description": "Primary code editor"
+    },
+    {
+      "name": "Figma",
+      "description": "UI/UX design tool"
+    },
+    {
+      "name": "Vercel",
+      "description": "Cloud deployments"
+    },
+    {
+      "name": "Ubuntu",
+      "description": "Operating system"
+    },
+    {
+      "name": "Postman",
+      "description": "API development"
+    },
+    {
+      "name": "Docker",
+      "description": "Containerization"
+    }
+  ]
+}

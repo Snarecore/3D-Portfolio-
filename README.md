@@ -20,7 +20,7 @@ The introduction plays once per tab. Use **Replay intro** in the home footer to 
 | Action | Control |
 | --- | --- |
 | Rotate and zoom | Drag and scroll, or use the zoom buttons |
-| Open a project | Select a pin or press 1 through 9 |
+| Open a project | Select a pin or press 1 through 9, then use 0 for Fashion Time |
 | Move | WASD, arrows or the touch pad |
 | Jump and run | Space and Shift |
 | Fly or land | F |
@@ -33,8 +33,10 @@ In **Ring run**, follow the orange arrow through all six rings. Hold Shift or Bo
 ## Edit content
 
 - `content.ts` contains contact information, skills, project notes and map locations.
-- `data/projects.json` and `data/experience.json` are copies from the React portfolio. A project title must match its key in `content.ts`.
+- `data/projects.json` and `data/experience.json` use the React portfolio records. Experience summaries and tags appear on the landing page. The tags and `data/skills.json` come from Terminal Pro.
+- `components/Home.tsx` selects featured projects by title and renders the other projects automatically. Keep the featured titles and the keys in `content.ts` in sync with the project records. `components/Postcard.tsx` draws the island landmarks, and `app/home.css` styles the landing page.
 - `public/projects/` holds original artwork. `public/majba.png` is the profile image. `public/majba-cv.pdf` is the original résumé.
+- `public/screens/<project-slug>/` contains WebP screenshots from each live demo. Add their filenames without extensions and captions to `data/screenshots.json`. The first screen is the project cover. Only the public sign-in page of Fashion Time Admin is included.
 - `components/Demo.tsx` contains interactive illustrations using sample data. These never submit forms or contact project services.
 - `components/island.ts` creates the scenery. `components/engine.ts` controls rendering, motion and the ring course. `components/World.tsx` handles overlays, input and audio.
 - `app/[[...route]]/page.tsx` assembles the public pages. The CSS under `app/` controls the page layout, intro and 3D view.

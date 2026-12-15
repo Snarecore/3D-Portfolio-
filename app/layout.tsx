@@ -3,6 +3,8 @@ import '@fontsource-variable/fraunces/wght-italic.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import './globals.css';
 import './world.css';
+import './home.css';
+import './gallery.css';
 import './arrival.css';
 import type { Metadata } from 'next';
 import { name, profile } from '../content';
@@ -14,7 +16,8 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-            <body>
+            {/* Extensions may add body attributes before hydration, e.g. cz-shortcut-listen. */}
+            <body suppressHydrationWarning>
                 <script
                     dangerouslySetInnerHTML={{
                         __html: "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}",

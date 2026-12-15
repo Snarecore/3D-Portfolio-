@@ -319,6 +319,9 @@ export function island() {
     house(4.65, 2.5, 0.79, red, 0xffd487, -0.5);
     house(-0.45, 3.25, 0.72, teal, white, 0.24);
     house(2.65, 3.65, 0.62, red, white, -0.42);
+    const shop = house(-2.66, 3.55, 0.68, teal, 0xffd999, 0.36);
+    for (let i = 0; i < 6; i++)
+        box(-0.625 + i * 0.25, 0.97, 0.74, 0.25, 0.09, 0.45, i % 2 ? white : teal, shop).rotation.x = 0.36;
     const radio = group(-4.4, 0.95, -3.1);
     for (const k of [-1, 1]) {
         line([k * 0.4, 0, 0], [0, 2.77, 0], 0.071, red, radio);
@@ -446,9 +449,9 @@ export function island() {
     cyl(0, 0.48, 0, 0.21, 0.24, 0.42, yellow, 8, walker);
     box(0, 0.52, -0.22, 0.32, 0.34, 0.15, teal, walker);
     box(0, 0.86, 0, 0.46, 0.41, 0.435, 0xc78152, walker);
-    box(0, 0.92, -0.155, 0.49, 0.33, 0.19, navy, walker);
+    box(0, 0.89, -0.14, 0.48, 0.25, 0.18, navy, walker);
     for (const k of [-1, 1]) box(k * 0.108, 0.87, 0.22, 0.047, 0.064, 0.02, navy, walker);
-    cyl(0, 1.09, 0, 0.178, 0.325, 0.21, red, 10, walker);
+    cyl(0, 1.10, 0, 0.22, 0.372, 0.21, red, 12, walker);
     box(0, 1, 0.205, 0.44, 0.052, 0.24, red, walker);
     const wings = group(0, 0.72, -0.16, walker);
     for (const k of [-1, 1]) {

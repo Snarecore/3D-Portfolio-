@@ -1,0 +1,278 @@
+.fashion-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(28px, 5vw, 76px);
+    align-items: center;
+    margin-bottom: clamp(40px, 4.5vw, 72px);
+}
+.fashion-feature h3 {
+    font-size: clamp(36px, 3.7vw, 58px);
+    letter-spacing: -0.055em;
+}
+.fashion-feature p {
+    max-width: 47ch;
+    margin-block: 18px 26px;
+}
+.fashion-feature .buttons {
+    gap: 24px;
+}
+.postcard-actions {
+    display: flex;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.screen-cover,
+.screen-main {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 36px -22px #132b2645;
+}
+.screen-cover img,
+.screen-main img,
+.screen-strip img {
+    width: 100%;
+    aspect-ratio: 1440/934;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.35s;
+}
+.screen-cover span,
+.screen-main span {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: #102e2bea;
+    color: white;
+    font: 13px var(--mono);
+}
+.screen-main span {
+    padding: 11px;
+}
+.screen-main {
+    cursor: zoom-in;
+    touch-action: pan-y pinch-zoom;
+}
+.card:hover .screen-cover img,
+.screen-cover:hover img {
+    transform: scale(1.025);
+}
+.screen-main:hover span {
+    background: #b34421;
+}
+.card .text-link {
+    margin-top: 12px;
+    font-size: 14px;
+}
+.card:hover .text-link,
+.postcard-actions .text-link:hover {
+    color: var(--orange);
+}
+.project-head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 5%;
+    align-items: center;
+}
+.project-head h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(38px, 4vw, 64px);
+}
+.screen-gallery {
+    min-width: 0;
+}
+.screen-strip {
+    display: flex;
+    gap: clamp(7px, 1vw, 15px);
+    justify-content: center;
+    margin: 18px 0;
+}
+.screen-strip button {
+    flex: 0 1 17%;
+    min-width: 0;
+    max-width: 104px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+.screen-strip button[aria-pressed='true'] {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+.screen-strip button:hover {
+    transform: translateY(-3px);
+}
+.screen-strip button:focus-visible {
+    box-shadow: 0 0 0 6px var(--ink);
+}
+.screen-controls,
+.screen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.screen-controls .circle-btn,
+.screen-top .circle-btn {
+    flex-shrink: 0;
+}
+.screen-controls > div {
+    text-align: center;
+    font-weight: 560;
+    font-size: 15px;
+    text-wrap: balance;
+}
+.screen-controls span {
+    font: 12px var(--mono);
+    color: var(--muted);
+    margin-right: 14px;
+}
+html:has(.screen-dialog[open]) {
+    overflow: hidden;
+}
+.screen-dialog {
+    width: min(96vw, 1450px);
+    max-width: none;
+    max-height: 96dvh;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+}
+.screen-dialog::backdrop {
+    background: #041410de;
+}
+.screen-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+.screen-top,
+.screen-dialog .screen-controls {
+    padding: 11px 18px;
+    flex-shrink: 0;
+}
+.screen-top strong {
+    font-size: 19px;
+    letter-spacing: -0.04em;
+    margin-right: auto;
+}
+.screen-full {
+    overflow: auto;
+    display: block;
+    background: var(--tint);
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+}
+.screen-full img {
+    width: 100%;
+    height: auto;
+    max-height: calc(96dvh - 136px);
+    object-fit: contain;
+}
+.screen-full.zoomed {
+    touch-action: auto;
+}
+.screen-full.zoomed img {
+    width: max(135%, 1440px);
+    max-width: none;
+    max-height: none;
+}
+@media (max-width: 970px) {
+    .project-head {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 4%;
+    }
+    .project-head h1 {
+        font-size: clamp(31px, 4vw, 39px);
+    }
+    .project-head p {
+        font-size: 16px;
+    }
+    .screen-controls > div {
+        font-size: 14px;
+    }
+    .screen-controls span {
+        display: block;
+        margin: 0 0 3px;
+    }
+}
+@media (max-width: 760px) {
+    .fashion-feature,
+    .project-head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+    .fashion-feature .buttons {
+        gap: 18px;
+    }
+    .fashion-feature h3 {
+        font-size: 34px;
+    }
+    .fashion-feature {
+        padding-bottom: 38px;
+        border-bottom: 1px solid var(--line);
+    }
+    .project-head h1 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+    .screen-main span {
+        padding: 8px;
+        right: 9px;
+        bottom: 9px;
+    }
+    .screen-top,
+    .screen-dialog .screen-controls {
+        padding: 9px 12px;
+    }
+    .screen-top strong {
+        font-size: 16px;
+    }
+    .screen-dialog .circle-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .screen-controls > div {
+        font-size: 13px;
+    }
+    .screen-cover,
+    .screen-main {
+        border-radius: 11px;
+    }
+    .screen-full img {
+        max-height: calc(96dvh - 135px);
+    }
+    .archive-row .text-link {
+        gap: 4px;
+    }
+    .archive-row .text-link svg {
+        width: 13px;
+    }
+}
+@media (max-width: 375px) {
+    .next-links {
+        gap: 9px;
+    }
+    .next-links a {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+    .next-links a:last-child {
+        text-align: end;
+    }
+    .next-links svg {
+        flex-shrink: 0;
+        width: 16px;
+    }
+    .detail .demo {
+        padding: 18px;
+    }
+}

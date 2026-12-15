@@ -1,4 +1,5 @@
 'use client';
+import { preferences } from './preferences';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -131,15 +132,15 @@ export default function World({ full = false }: { full?: boolean }) {
         let active = true,
             stop: (() => void) | undefined;
         setReduce(
-            localStorage.getItem('motion') === 'reduced' ||
-                (localStorage.getItem('motion') === null &&
+            preferences.getItem('motion') === 'reduced' ||
+                (preferences.getItem('motion') === null &&
                     matchMedia('(prefers-reduced-motion: reduce)').matches),
         );
         if (full) {
-            setBest(Number(localStorage.getItem('island-best')) || 0);
+            setBest(Number(preferences.getItem('island-best')) || 0);
             try {
                 setSeen(
-                    JSON.parse(localStorage.getItem('island-stamps') || '[]').filter(
+                    JSON.parse(preferences.getItem('island-stamps') || '[]').filter(
                         (x: number) => projects[x],
                     ),
                 );
@@ -170,10 +171,10 @@ export default function World({ full = false }: { full?: boolean }) {
                             setFinish(true);
                             cmd.current.paused = true;
                             const record = Math.min(
-                                Number(localStorage.getItem('island-best')) || Infinity,
+                                Number(preferences.getItem('island-best')) || Infinity,
                                 s.time,
                             );
-                            localStorage.setItem('island-best', String(record));
+                            preferences.setItem('island-best', String(record));
                             setBest(record);
                         }
                     },
@@ -191,7 +192,7 @@ export default function World({ full = false }: { full?: boolean }) {
         };
     }, [full]);
     useEffect(() => {
-        if (full && seen.length) localStorage.setItem('island-stamps', JSON.stringify(seen));
+        if (full && seen.length) preferences.setItem('island-stamps', JSON.stringify(seen));
     }, [seen, full]);
     useEffect(() => {
         if (!full) return;
@@ -248,7 +249,7 @@ export default function World({ full = false }: { full?: boolean }) {
                 if (mode === 'overview') change('walk');
                 else if (near >= 0 && mode === 'walk') visit(near);
             }
-            if (/^[1-9]$/.test(k) && mode !== 'race') visit(+k - 1);
+            if (/^[0-9]$/.test(k) && mode !== 'race') visit(k === '0' ? 9 : +k - 1);
         }
         const release = (e: KeyboardEvent) => c.keys.delete(e.key.toLowerCase()),
             blur = () => c.keys.clear();
@@ -304,7 +305,7 @@ export default function World({ full = false }: { full?: boolean }) {
                             onClick={() => visit(i)}
                             aria-label={s.title}
                         >
-                            {i === 9 ? (
+                            {i === projects.length ? (
                                 <Flag size={15} />
                             ) : seen.includes(i) ? (
                                 <Check size={16} />
@@ -368,9 +369,9 @@ export default function World({ full = false }: { full?: boolean }) {
                 <>
                     {ready && !error && (
                         <div className="drag-hint">
-                            <Move3D size={16} /> Drag to rotate <b />{' '}
+                            <Move3D size={16} /> Drag to rotate <b />
                             <Link aria-label="Open full island" href="/world">
-                                <Maximize2 size={15} />
+                                Explore in 3D <Maximize2 size={15} />
                             </Link>
                         </div>
                     )}
@@ -426,7 +427,10 @@ export default function World({ full = false }: { full?: boolean }) {
                                 <div className="world-heading">
                                     <small>MAJBA’S ISLAND</small>
                                     <strong>{map ? 'Project map' : 'Explore my work'}</strong>
-                                    <span> {seen.length} / 9 projects visited</span>
+                                    <span>
+                                        {' '}
+                                        {seen.length} / {projects.length} projects visited
+                                    </span>
                                 </div>
                             )}
                             {!race && !map && (
@@ -468,8 +472,8 @@ export default function World({ full = false }: { full?: boolean }) {
                                                             'rad)',
                                                     }}
                                                 />
-                                                {score.distance.toFixed(1)} m · {score.rings}/6 rings
-                                                · {score.time.toFixed(1)} s
+                                                {score.distance.toFixed(1)} m · {score.rings}/6
+                                                rings · {score.time.toFixed(1)} s
                                             </div>
                                             <button className="btn" onClick={() => change('walk')}>
                                                 Stop flight
@@ -479,7 +483,7 @@ export default function World({ full = false }: { full?: boolean }) {
                                         <div className="map-list">
                                             {stops.map((s, i) => (
                                                 <button onClick={() => visit(i)} key={i}>
-                                                    {i === 9 ? '⚑' : i + 1} {s.title}
+                                                    {i === projects.length ? '⚑' : i + 1} {s.title}
                                                 </button>
                                             ))}
                                         </div>
@@ -546,7 +550,7 @@ export default function World({ full = false }: { full?: boolean }) {
                                             <>
                                                 Drag to rotate ·{' '}
                                                 <span className="desktop-help">
-                                                    Scroll to zoom · Select a pin or press 1–9
+                                                    Scroll to zoom · Select a pin or press 1–9 or 0
                                                 </span>
                                                 <span className="mobile-help">
                                                     Tap a pin to open a project
@@ -629,8 +633,8 @@ export default function World({ full = false }: { full?: boolean }) {
                                                     <>
                                                         <img
                                                             className="panel-image"
-                                                            src={current.image}
-                                                            alt={current.title}
+                                                            src={current.screens[0].src}
+                                                            alt={current.screens[0].caption}
                                                         />
                                                         <p>{current.story}</p>
                                                         <div className="tags">
@@ -669,7 +673,9 @@ export default function World({ full = false }: { full?: boolean }) {
                                             <Link
                                                 className="btn primary"
                                                 href={
-                                                    current ? '/projects/' + current.slug : '/contact'
+                                                    current
+                                                        ? '/projects/' + current.slug
+                                                        : '/contact'
                                                 }
                                             >
                                                 {current ? 'View project' : 'Contact'}{' '}
@@ -682,7 +688,8 @@ export default function World({ full = false }: { full?: boolean }) {
                                         <small>6 / 6 RINGS</small>
                                         <h2>Flight complete</h2>
                                         <p>
-                                            {score.time.toFixed(2)} seconds · Best {best.toFixed(2)} s
+                                            {score.time.toFixed(2)} seconds · Best {best.toFixed(2)}{' '}
+                                            s
                                         </p>
                                         <button
                                             className="btn primary"
@@ -720,8 +727,8 @@ export default function World({ full = false }: { full?: boolean }) {
                                         <h2>Controls</h2>
                                         <p>
                                             <Mouse className="inline" size={18} /> Drag to turn the
-                                            camera. Scroll or use + and − to zoom. Select any numbered
-                                            pin to open a project.
+                                            camera. Scroll or use + and − to zoom. Select any
+                                            numbered pin to open a project.
                                         </p>
                                         <p>
                                             Walk with WASD or the arrows. Use Shift to run, Space to
@@ -729,8 +736,8 @@ export default function World({ full = false }: { full?: boolean }) {
                                             Press Esc to return.
                                         </p>
                                         <p>
-                                            In Ring run, follow the arrow through six gold rings. Use
-                                            the direction buttons on touch screens.
+                                            In Ring run, follow the arrow through six gold rings.
+                                            Use the direction buttons on touch screens.
                                         </p>
                                         <label>
                                             Sound effects{' '}
@@ -758,7 +765,7 @@ export default function World({ full = false }: { full?: boolean }) {
                                                 checked={reduce}
                                                 onChange={(e) => {
                                                     setReduce(e.target.checked);
-                                                    localStorage.setItem(
+                                                    preferences.setItem(
                                                         'motion',
                                                         e.target.checked ? 'reduced' : 'normal',
                                                     );

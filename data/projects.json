@@ -89,6 +89,15 @@
       "ghLink": "https://github.com/majbaulhoque/HealthX-Ventures",
       "demoLink": "https://flourishing-gnome-bf3670.netlify.app/",
       "isBlog": false
+    },
+    {
+      "id": 10,
+      "title": "Fashion Time",
+      "description": "An independent fashion store with a customer storefront and an admin panel. Shoppers can filter collections, choose a size, apply coupons and track their orders.",
+      "category": "personal",
+      "ghLink": "",
+      "demoLink": "https://ecommee-frontend.vercel.app/",
+      "isBlog": false
     }
   ]
 }

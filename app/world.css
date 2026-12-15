@@ -329,11 +329,10 @@
 }
 .panel-image {
     width: 100%;
-    height: 135px;
-    background: white;
-    object-fit: contain;
-    border-radius: 16px;
-    padding: 12px;
+    max-height: 200px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
 }
 .world-panel label,
 .world-link {
@@ -510,12 +509,12 @@
         padding: 46px 0 0;
     }
     .intro h1 {
-        font-size: clamp(41px, 9.41vw, 68px);
-        line-height: 1.045;
+        font-size: clamp(40px, 12.45vw, 76px);
+        line-height: 1.01;
     }
     .intro p {
         font-size: 16px;
-        max-width: 490px;
+        max-width: 510px;
         margin: 18px 0 22px;
     }
     .eyebrow {
@@ -553,35 +552,21 @@
     .section {
         padding-block: 42px;
     }
-    .section-heading {
-        margin-bottom: 22px;
-    }
     h2 {
         font-size: 32px;
-    }
-    .section-heading h2 {
-        font-size: clamp(24px, 6.9vw, 34px);
-    }
-    .section-heading .text-link {
-        font-size: 13px;
-        gap: 3px;
     }
     .project-head,
     .project-info,
     .bio-page,
-    .home-bio,
     .skill-row {
         grid-template-columns: 1fr;
         gap: 25px;
     }
     .project-head,
-    .project-info,
-    .home-bio,
-    .cta {
+    .project-info {
         padding: 35px 0;
     }
-    .bio-page img,
-    .home-bio img {
+    .bio-page img {
         position: static;
         max-height: 420px;
         aspect-ratio: 1.18;
@@ -591,13 +576,9 @@
         padding-inline: 15px;
         gap: 6px;
     }
-    .gallery {
-        aspect-ratio: 1.45;
-    }
     .timeline h3 {
         font-size: 23px;
     }
-    .home-bio p,
     article p,
     .detail p,
     .timeline p {
@@ -728,21 +709,12 @@
         grid-template-columns: 1fr;
         gap: 30px;
     }
-    .lightbox {
-        gap: 5px;
-    }
-    .gallery-img img {
-        height: 36vh;
-    }
 }
 @media (max-width: 375px) {
     .intro .btn {
         padding-inline: 11px;
         gap: 5px;
         font-size: 12px;
-    }
-    .intro .primary svg:last-child {
-        display: none;
     }
     .brand {
         font-size: 19px;

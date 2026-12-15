@@ -1,98 +1,39 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
-import { projects, Project } from '../content';
-import {
-    ArrowLeft,
-    ArrowRight,
-    Maximize2,
-    Minus,
-    Plus,
-    X,
-    Play,
-    Pause,
-    RotateCcw,
-    Check,
-} from 'lucide-react';
-export function Gallery({ project }: { project: Project }) {
-    const dialog = useRef<HTMLDialogElement>(null),
-        [i, set] = useState(project.index),
-        [zoom, enlarge] = useState(false);
-    function step(n: number) {
-        set((old) => (old + n + projects.length) % projects.length);
-        enlarge(false);
-    }
-    return (
-        <>
-            <button
-                className="art gallery"
-                aria-label="Open project gallery"
-                style={{ background: project.color }}
-                onClick={() => {
-                    set(project.index);
-                    enlarge(false);
-                    dialog.current?.showModal();
-                }}
-            >
-                <div className="art-lines" />
-                <div className="art-logo">
-                    <img src={project.image} alt={project.title} />
-                </div>
-                <Maximize2 />
-            </button>
-            <dialog
-                ref={dialog}
-                onKeyDown={(e) => {
-                    if (e.key === 'ArrowRight') step(1);
-                    if (e.key === 'ArrowLeft') step(-1);
-                }}
-            >
-                <div className="lightbox">
-                    <button
-                        aria-label="Close"
-                        className="close"
-                        onClick={() => dialog.current?.close()}
-                    >
-                        <X />
-                    </button>
-                    <button className="circle-btn" aria-label="Previous" onClick={() => step(-1)}>
-                        <ArrowLeft />
-                    </button>
-                    <button
-                        className="gallery-img"
-                        aria-label="Change image size"
-                        onClick={() => enlarge(!zoom)}
-                    >
-                        <img
-                            style={{ transform: zoom ? 'scale(1.55)' : '' }}
-                            alt={projects[i].title}
-                            src={projects[i].image}
-                        />
-                    </button>
-                    <button className="circle-btn" aria-label="Next" onClick={() => step(1)}>
-                        <ArrowRight />
-                    </button>
-                    <small>
-                        {i + 1} / {projects.length} · {projects[i].title}
-                    </small>
-                </div>
-            </dialog>
-        </>
-    );
-}
+import { useState, useEffect } from 'react';
+import { Project } from '../content';
+import { Minus, Plus, Play, Pause, RotateCcw, Check } from 'lucide-react';
 type Cell = { direction?: 'row' | 'column'; children?: Cell[] };
-function Split({ depth = 0, remove }: { depth?: number; remove?: () => void }) {
-    const [cell, set] = useState<Cell>({});
+function Split({
+    depth = 0,
+    remove,
+    initial,
+    color = 0,
+}: {
+    depth?: number;
+    remove?: () => void;
+    initial?: Cell;
+    color?: number;
+}) {
+    const [cell, set] = useState<Cell>(initial ?? {});
     return (
         <div
             className="split"
             style={{
                 flexDirection: cell.direction,
-                background: ['#f0ddae', '#e1ad95', '#b2d9d5', '#c8c2de'][depth % 4],
+                background: cell.children
+                    ? undefined
+                    : ['#ffce80', '#f88b62', '#79c8b8', '#faf0cf', '#aebbe4'][color % 5],
             }}
         >
             {cell.children ? (
-                cell.children.map((_, i) => (
-                    <Split key={i} depth={depth + 1} remove={() => set({})} />
+                cell.children.map((child, i) => (
+                    <Split
+                        key={i}
+                        depth={depth + 1}
+                        initial={child}
+                        color={color * 2 + 1 + i}
+                        remove={() => set({})}
+                    />
                 ))
             ) : (
                 <div>
@@ -116,6 +57,29 @@ function Split({ depth = 0, remove }: { depth?: number; remove?: () => void }) {
         </div>
     );
 }
+const startingLayout: Cell = {
+    direction: 'row',
+    children: [
+        {},
+        { direction: 'column', children: [{}, { direction: 'row', children: [{}, {}] }] },
+    ],
+};
+export function PartitionPlayground() {
+    const [version, reset] = useState(0);
+    return (
+        <div className="playground">
+            <div className="partition">
+                <Split key={version} initial={startingLayout} />
+            </div>
+            <div className="play-controls">
+                <span>H horizontal · V vertical · × merge</span>
+                <button onClick={() => reset(version + 1)}>
+                    <RotateCcw size={15} /> Reset
+                </button>
+            </div>
+        </div>
+    );
+}
 const samples = [
     ['Canvas bag', 'Travel mug', 'Cap'],
     ['09:00', '11:30', '14:00'],
@@ -126,6 +90,7 @@ const samples = [
     [],
     ['Frontend', 'Backend', 'Design'],
     ['Overview', 'Services', 'Hours'],
+    ['Stripe', 'SSLCommerz', 'Cash on delivery'],
 ];
 const titles = [
     'Shopping bag',
@@ -137,8 +102,14 @@ const titles = [
     'Split the canvas',
     'Saved roles',
     'Responsive layout',
+    'Choose a payment method',
 ];
 const notes: Record<number, string[]> = {
+    9: [
+        'Pay by card at checkout.',
+        'Continue to the payment gateway.',
+        'Pay when your order arrives.',
+    ],
     3: [
         'A short introduction to the team and their work.',
         'Explore design, development and support.',
@@ -182,7 +153,10 @@ export function Demo({ project: p }: { project: Project }) {
                         <RotateCcw size={20} />
                     </button>
                 ) : (
-                    <button aria-label={run ? 'Pause' : 'Play preview'} onClick={() => toggle(!run)}>
+                    <button
+                        aria-label={run ? 'Pause' : 'Play preview'}
+                        onClick={() => toggle(!run)}
+                    >
                         {run ? <Pause size={20} /> : <Play size={20} />}
                     </button>
                 )}
@@ -240,7 +214,11 @@ export function Demo({ project: p }: { project: Project }) {
                     {n === 5 ? (
                         <div>
                             {[42, 33, 25].map((num, i) => (
-                                <div className="bar" key={i} style={{ opacity: i === v ? 1 : 0.45 }}>
+                                <div
+                                    className="bar"
+                                    key={i}
+                                    style={{ opacity: i === v ? 1 : 0.45 }}
+                                >
                                     <span style={{ width: num * 1.65 + '%' }} />
                                     {num}%
                                 </div>

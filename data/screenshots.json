@@ -1,0 +1,53 @@
+{
+    "bazaarbound": [
+        ["home", "Marketplace home"],
+        ["products", "Digital product catalog"],
+        ["services", "Professional services"]
+    ],
+    "delta-hospital": [
+        ["home", "Patient homepage"],
+        ["cardiology", "Cardiology department"],
+        ["overview", "Hospital overview"]
+    ],
+    "north-end": [
+        ["cafes", "Café directory"],
+        ["roasting", "From beans to cup"],
+        ["home", "Roastery video on the homepage"]
+    ],
+    "nextfio": [
+        ["home", "Company homepage"],
+        ["services", "Services and capabilities"],
+        ["about", "About Nextfio"]
+    ],
+    "news-wave": [
+        ["feed", "News feed"],
+        ["login", "Reader sign-in"],
+        ["register", "Account registration"]
+    ],
+    "donation-campaign": [
+        ["home", "Campaign search"],
+        ["causes", "Causes by category"],
+        ["water", "Clean water campaign"]
+    ],
+    "recursive-partition": [
+        ["nested", "Nested partitions"],
+        ["split", "Five independent regions"],
+        ["start", "Starting canvas"]
+    ],
+    "career-hub": [
+        ["jobs", "Featured jobs"],
+        ["details", "Job details and application"]
+    ],
+    "doctor-hub": [
+        ["home", "Doctor search"],
+        ["specialties", "Medical specialties"],
+        ["care", "Patient care overview"]
+    ],
+    "fashion-time": [
+        ["catalog", "Collection filters and products"],
+        ["home", "Storefront and promotions"],
+        ["categories", "Shop by category"],
+        ["product", "Product photos and size selection"],
+        ["admin", "Admin sign-in"]
+    ]
+}

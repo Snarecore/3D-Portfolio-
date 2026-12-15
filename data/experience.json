@@ -5,6 +5,8 @@
         "company": "Qligence Limited",
         "location": "Dhanmondi, Dhaka",
         "duration": "February 2025 – Present",
+        "summary": "I build the buyer and seller sides of an online marketplace. My work includes real-time notifications and React components that both sides share.",
+        "tags": ["React", "Redux", "REST APIs", "Figma", "Agile"],
         "responsibilities": [
           "Developed an e-commerce website for users and sellers with real-time notifications.",
           "Integrated RESTful APIs for dynamic data fetching and updates.",
@@ -18,6 +20,8 @@
         "company": "Code Prophet",
         "location": "Nirala, Khulna",
         "duration": "July 2024 – December 2024",
+        "summary": "I worked on healthcare and society management apps, connecting interfaces to APIs and keeping shared data in sync across pages.",
+        "tags": ["MongoDB", "Express.js", "React", "Node.js", "UI/UX"],
         "responsibilities": [
           "Contributed to healthcare and society management web applications.",
           "Enhanced UI/UX and managed global state.",
@@ -29,6 +33,8 @@
         "company": "Shikhbe Shobai",
         "location": "Mirpur, Dhaka",
         "duration": "October 2023 – June 2024",
+        "summary": "I reviewed students’ code and helped them trace bugs in their websites while they learned the fundamentals of web development.",
+        "tags": ["Mentoring", "Code Review", "Debugging", "Web Dev"],
         "responsibilities": [
           "Provided guidance on web development fundamentals.",
           "Reviewed student code and suggested improvements.",
@@ -37,4 +43,3 @@
       }
     ]
   }
-  

@@ -1,8 +1,9 @@
 'use client';
+import { preferences } from './preferences';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Box, SkipForward } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { name } from '../content';
+import { name, projects } from '../content';
 
 export default function Arrival() {
     const dialog = useRef<HTMLDialogElement>(null);
@@ -13,7 +14,7 @@ export default function Arrival() {
                 sessionStorage.getItem('arrived') ||
                 location.hash ||
                 matchMedia('(prefers-reduced-motion: reduce)').matches ||
-                localStorage.getItem('motion') === 'reduced'
+                preferences.getItem('motion') === 'reduced'
             )
                 return;
             el.showModal();
@@ -53,7 +54,7 @@ export default function Arrival() {
                     <Link className="choice right" href="/world" onClick={close}>
                         <Box />
                         <strong>Explore</strong>
-                        <span>Walk the island and discover nine projects.</span>
+                        <span>Walk the island and discover {projects.length} projects.</span>
                         <ArrowRight />
                     </Link>
                 </div>

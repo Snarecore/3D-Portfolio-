@@ -187,7 +187,8 @@ export function startEngine(
         walker.visible = moving || overhead;
         wings.visible = flying || destination >= 0;
         ring.visible = race && lastGate < gates.length;
-        intro = reduce || drag || moving || selected >= 0 || overhead ? 1 : min(1, intro + dt * 0.8);
+        intro =
+            reduce || drag || moving || selected >= 0 || overhead ? 1 : min(1, intro + dt * 0.8);
         const opening = (1 - intro) ** 3;
         let angle = yaw + opening * 0.57,
             tilt = pitch + opening * 0.71,
@@ -317,10 +318,11 @@ export function startEngine(
         }
         if (selected >= 0) {
             const p = stops[selected];
-            goal.set(p.x, height(p.x, p.z) + (selected === 9 ? 2.6 : 1), p.z);
+            const lighthouse = selected === stops.length - 1;
+            goal.set(p.x, height(p.x, p.z) + (lighthouse ? 2.6 : 1), p.z);
             angle = -0.46;
             tilt = 0.5;
-            r = (selected === 9 ? 15 : 10.5) * (width < 700 ? 1.2 : 1);
+            r = (lighthouse ? 15 : 10.5) * (width < 700 ? 1.2 : 1);
             if (width > 700) {
                 goal.x += r * 0.13;
                 goal.z += r * 0.065;
@@ -342,7 +344,9 @@ export function startEngine(
                         height(p.x, p.z) +
                             (overhead
                                 ? 0.8
-                                : [1.95, 2.06, 1.7, 2.24, 3.3, 1.64, 1.62, 3.02, 1.43, 6.23][i]),
+                                : [1.95, 2.06, 1.7, 2.24, 3.3, 1.64, 1.62, 3.02, 1.43, 1.53, 6.23][
+                                      i
+                                  ]),
                         p.z,
                     )
                     .project(camera);
