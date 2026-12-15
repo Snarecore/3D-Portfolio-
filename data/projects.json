@@ -1,0 +1,94 @@
+{
+  "projects": [
+    {
+      "id": 6,
+      "title": "Bazaarbound",
+      "description": "Bazaarbound is a modern multivendor e-commerce platform built with React. It enables vendors to register, manage product listings, analyze sales, and handle orders easily. Customers can browse products, compare vendors, add to cart, and enjoy a seamless checkout experience across devices.",
+      "imgPath": "bazaarbound.png",
+      "category": "industrial",
+      "ghLink": "",
+      "demoLink": "https://bazaarbound.com/",
+      "isBlog": false
+    },
+    {
+      "id": 7,
+      "title": "Delta Hospital",
+      "description": "Delta Hospital is a comprehensive hospital management system offering secure patient portals, appointment scheduling, real-time updates, advanced records, and integrated billing. Doctors and patients get quick access to data and administrators can track resources, schedules, and reports efficiently.",
+      "imgPath": "delta.png",
+      "category": "industrial",
+      "ghLink": "",
+      "demoLink": "https://delta-hospital.com/",
+      "isBlog": false
+    },
+    {
+      "id": 8,
+      "title": "North End",
+      "description": "Developed a responsive front-end using Next.js and Tailwind CSS for North End Coffee Shop. Connected REST APIs to fetch and show dynamic content throughout the site. Built a user-friendly admin dashboard for content management, following client requirements and UX best practices.",
+      "imgPath": "north.png",
+      "category": "industrial",
+      "ghLink": "",
+      "demoLink": "https://north-end.vercel.app/",
+      "isBlog": false
+    },
+    {
+      "id": 9,
+      "title": "Nextfio",
+      "description": "Company website developed with a clean, modern layout and fully responsive design for all devices. Features Home, About, Services, and Contact pages to present information clearly and engage visitors effectively.",
+      "imgPath": "nextfio.png",
+      "category": "industrial",
+      "ghLink": "",
+      "demoLink": "https://nextfio.pages.dev/",
+      "isBlog": false
+    },
+    {
+      "id": 1,
+      "title": "News-Wave",
+      "description": "News-Wave is a React-Firebase app with secure login using Google and GitHub, improving both security and usability. Users get robust account protection and swift access to news features, merging convenience and safety within a single authentication system.",
+      "imgPath": "newsWave.png",
+      "category": "personal",
+      "ghLink": "https://github.com/majbaulhoque/The-Dragon-News",
+      "demoLink": "https://the-dragon-news-eb6e8.web.app/",
+      "isBlog": false
+    },
+    {
+      "id": 2,
+      "title": "Donation Campaign",
+      "description": "Built a React app utilizing ES6 and Tailwind CSS, including Home and Statistics pages. Statistics feature interactive Chart.js visualizations for donation data from JSON, helping users grasp donation patterns. Demonstrates skills in React, JS, data visualization, and secure data handling.",
+      "imgPath": "donation.png",
+      "category": "personal",
+      "ghLink": "https://github.com/majbaulhoque/Donation-Campaign",
+      "demoLink": "https://66499651089caa7653464079--chipper-trifle-006562.netlify.app/",
+      "isBlog": false
+    },
+    {
+      "id": 3,
+      "title": "Recursive-Partition",
+      "description": "A dynamic React tool where users split a canvas horizontally or vertically into infinite sections via 'H' and 'V'. Each section can be independently removed for full control. The interface is powered by recursive partitioning logic for deep customization.",
+      "imgPath": "partition.png",
+      "category": "personal",
+      "ghLink": "https://github.com/majbaulhoque/Recursive-Partitioner",
+      "demoLink": "https://soft-scone-ed9278.netlify.app/",
+      "isBlog": false
+    },
+    {
+      "id": 4,
+      "title": "Career-Hub",
+      "description": "A complete job application system letting users explore listings, view details, and apply seamlessly. Features Home, Jobs, Applied Jobs, and Statistics. Securely stores applicant data for privacy, designed for an optimized application process and user-friendly experience.",
+      "imgPath": "career.png",
+      "category": "personal",
+      "ghLink": "https://github.com/majbaulhoque/React-career-hub",
+      "demoLink": "https://6644579e1d25fe5daaf16a10--merry-centaur-cd7e4f.netlify.app/",
+      "isBlog": false
+    },
+    {
+      "id": 5,
+      "title": "Doctor-Hub",
+      "description": "Doctor-Hub is a responsive single-page React application with Tailwind CSS. Animations via Framer Motion create an engaging experience. The design adapts seamlessly across devices, featuring modern transitions and interactive components for a polished and user-friendly interface.",
+      "imgPath": "patient.png",
+      "category": "personal",
+      "ghLink": "https://github.com/majbaulhoque/HealthX-Ventures",
+      "demoLink": "https://flourishing-gnome-bf3670.netlify.app/",
+      "isBlog": false
+    }
+  ]
+}

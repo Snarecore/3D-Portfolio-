@@ -1,0 +1,40 @@
+{
+    "experiences": [
+      {
+        "title": "Jr. Software Engineer",
+        "company": "Qligence Limited",
+        "location": "Dhanmondi, Dhaka",
+        "duration": "February 2025 – Present",
+        "responsibilities": [
+          "Developed an e-commerce website for users and sellers with real-time notifications.",
+          "Integrated RESTful APIs for dynamic data fetching and updates.",
+          "Built reusable React components and implemented state management with Redux.",
+          "Applied Agile methodology for rapid feature delivery and collaboration.",
+          "Designed mobile-first responsive user interfaces using Figma."
+        ]
+      },
+      {
+        "title": "MERN Stack Developer",
+        "company": "Code Prophet",
+        "location": "Nirala, Khulna",
+        "duration": "July 2024 – December 2024",
+        "responsibilities": [
+          "Contributed to healthcare and society management web applications.",
+          "Enhanced UI/UX and managed global state.",
+          "Integrated APIs and collaborated with cross-functional teams under senior guidance."
+        ]
+      },
+      {
+        "title": "Support Mentor",
+        "company": "Shikhbe Shobai",
+        "location": "Mirpur, Dhaka",
+        "duration": "October 2023 – June 2024",
+        "responsibilities": [
+          "Provided guidance on web development fundamentals.",
+          "Reviewed student code and suggested improvements.",
+          "Helped students identify and fix bugs for smoother website performance."
+        ]
+      }
+    ]
+  }
+  

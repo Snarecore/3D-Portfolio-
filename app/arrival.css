@@ -1,0 +1,294 @@
+html:has(.arrival[open]) {
+    overflow: hidden;
+}
+body:has(.arrival[open]) footer {
+    border: 0;
+}
+.arrival:focus {
+    outline: none;
+}
+body:has(.arrival[open]) {
+    background-color: #0b2427;
+    background-image: radial-gradient(circle at 50% 48%, #27585b 0, #122f31 50%, #0c2023 100%);
+}
+body:has(.arrival[open])
+    :is(
+        .intro,
+        .hero .contours,
+        header,
+        footer > div > :not(dialog),
+        main > section:not(.hero),
+        .point,
+        .drag-hint
+    ) {
+    visibility: hidden;
+}
+body:has(.arrival[open]) .hero {
+    border: 0;
+    isolation: auto;
+}
+body:has(.arrival[open]) .island-wrap {
+    position: fixed;
+    top: 49%;
+    left: 50%;
+    width: min(55vw, 83vh);
+    height: min(46vw, 69vh);
+    margin: auto;
+    transform: translate(-50%, -50%);
+    animation: appear 0.7s both;
+}
+body:has(.arrival[open]) .mini-world .scene {
+    filter: drop-shadow(0 34px 22px #00131588);
+}
+.arrival {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    background: transparent;
+    color: #f9f6eb;
+    overflow: auto;
+    border-radius: 0;
+}
+.arrival::backdrop {
+    background: transparent;
+    backdrop-filter: none;
+}
+.arrival:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(#bdeee50b 1px, transparent 1px),
+        linear-gradient(90deg, #bdeee50b 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(transparent 27%, black);
+}
+.arrival-top,
+.arrival-top > div,
+.arrival-top button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.arrival-top {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    justify-content: space-between;
+    z-index: 2;
+}
+.arrival-top b {
+    font-size: 26px;
+    letter-spacing: -0.055em;
+}
+.arrival-top b span,
+.arrival-top button:hover {
+    color: #ff8051;
+}
+.arrival small {
+    color: #afceca;
+    font-size: 11px;
+}
+.arrival-top button {
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 580;
+    padding: 9px 18px;
+    border-radius: 32px;
+    border: 1px solid #e5f9ed55;
+}
+.choose {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr min(54vw, 80vh) 1fr;
+    place-items: center;
+    padding: 0 5%;
+}
+.choice {
+    max-width: 230px;
+    display: flex;
+    position: relative;
+    z-index: 1;
+    flex-direction: column;
+    text-align: left;
+    gap: 12px;
+    align-items: start;
+    padding: 20px 0;
+    border-radius: 7px;
+    animation: enter 0.7s both;
+}
+.choice.left {
+    text-align: right;
+    align-items: end;
+}
+.choice > svg:first-child {
+    color: #ff865f;
+    height: 29px;
+    width: 29px;
+    stroke-width: 1.6;
+}
+.choice strong {
+    font-size: clamp(44px, 5vw, 78px);
+    letter-spacing: -0.063em;
+    line-height: 1.1;
+    font-weight: 610;
+    transition: color 0.2s;
+}
+.choice span {
+    color: #c8ddda;
+    font-size: clamp(15px, 1.2vw, 19px);
+    max-width: 200px;
+}
+.choice > svg:last-child {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #bad8ca66;
+    border-radius: 50%;
+    padding: 9px;
+    transition:
+        background 0.3s,
+        transform 0.3s;
+}
+.choice:hover > svg:last-child,
+.choice:focus-visible > svg:last-child {
+    background: #e6572a;
+    transform: translateX(4px);
+}
+.choice:hover strong {
+    color: #ff9067;
+}
+.arrival-bottom {
+    position: absolute;
+    bottom: 5%;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 5px;
+    text-align: center;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+}
+.chart {
+    width: min(47vw, 71vh);
+    aspect-ratio: 1;
+    position: relative;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    align-self: center;
+}
+.chart small {
+    position: absolute;
+    top: -24px;
+    color: #e7a784;
+}
+.orbit,
+.orbit:before,
+.orbit:after {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #c9e9d824;
+    inset: 0;
+}
+.orbit:before,
+.orbit:after {
+    content: '';
+    inset: 2%;
+    border-style: dashed;
+}
+.orbit:after {
+    inset: 6%;
+    border-style: solid;
+}
+.orbit {
+    animation: spin 125s linear infinite;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+    .choose {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        height: auto;
+        position: absolute;
+        top: 58%;
+        left: 0;
+        right: 0;
+        align-items: start;
+        padding: 0 6%;
+    }
+    .chart {
+        position: fixed;
+        top: 32%;
+        left: 50%;
+        width: min(77vw, 42dvh);
+        transform: translate(-50%, -50%);
+    }
+    body:has(.arrival[open]) .island-wrap {
+        top: 32%;
+        width: min(94vw, 52dvh);
+        height: min(81vw, 44dvh);
+    }
+    .arrival-top {
+        top: 3%;
+    }
+    .arrival-top small,
+    .chart small {
+        display: none;
+    }
+    .arrival-bottom {
+        bottom: 4%;
+        font-size: 16px;
+    }
+    .choice {
+        padding: 0;
+        gap: 8px;
+        width: 100%;
+    }
+    .choice strong {
+        font-size: clamp(29px, 8vw, 48px);
+    }
+    .choice span {
+        font-size: 14px;
+    }
+    .choice > svg:first-child {
+        width: 22px;
+        height: 22px;
+    }
+    .choice > svg:last-child {
+        width: 34px;
+        height: 34px;
+        padding: 6px;
+    }
+}
+@media (max-height: 680px) {
+    .arrival-bottom {
+        display: none;
+    }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+    .choose {
+        height: 100%;
+        position: relative;
+        top: 0;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 43vw;
+    }
+    .chart {
+        top: 50%;
+    }
+    body:has(.arrival[open]) .island-wrap {
+        top: 50%;
+        width: 46vw;
+        height: 40vw;
+    }
+    .choice > svg:first-child {
+        display: none;
+    }
+    .choice strong {
+        font-size: 32px;
+    }
+}
