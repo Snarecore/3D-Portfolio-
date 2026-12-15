@@ -9,7 +9,7 @@ import './arrival.css';
 import type { Metadata } from 'next';
 import { name, profile } from '../content';
 export const metadata: Metadata = {
-    title: { default: name + ' — Software Engineer', template: '%s — ' + name },
+    title: 'Majba-Portfolio',
     description: profile.bio,
     openGraph: { title: name, description: profile.bio, type: 'website' },
 };

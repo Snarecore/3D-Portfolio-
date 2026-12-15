@@ -29,14 +29,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props) {
     const path = (await params).route || [];
     const project = projects.find((p) => p.slug === path[1]);
-    return path.length
-        ? {
-              title:
-                  project?.title ||
-                  (path[0] === 'world' ? '3D World' : path[0][0].toUpperCase() + path[0].slice(1)),
-              description: project?.description || profile.bio,
-          }
-        : {};
+    return { description: project?.description || profile.bio };
 }
 function Cards({ items }: { items: Project[] }) {
     return (
