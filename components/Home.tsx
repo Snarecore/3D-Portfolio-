@@ -16,54 +16,16 @@ import {
     BookOpen,
 } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import {
-    SiReact,
-    SiNextdotjs,
-    SiTypescript,
-    SiNodedotjs,
-    SiTailwindcss,
-    SiMongodb,
-    SiGit,
-    SiJavascript,
-    SiHtml5,
-    SiCss3,
-    SiFirebase,
-    SiVisualstudiocode,
-    SiFigma,
-    SiVercel,
-    SiUbuntu,
-    SiPostman,
-    SiDocker,
-} from 'react-icons/si';
-import { GiAbstract089 } from 'react-icons/gi';
+import { logos } from './skillIcons';
 import { technologies, tools } from '../data/skills.json';
-import { profile, name, projects, work } from '../content';
+import { Portrait } from './Portrait';
+import { profile, projects, work } from '../content';
 import { CV } from './CV';
 import World from './World';
 import { Clock, CopyEmail } from './Navigation';
 import { PartitionPlayground } from './Demo';
 import { Postcard, Postmark } from './Postcard';
 
-const logos = {
-    React: SiReact,
-    'Next.js': SiNextdotjs,
-    TypeScript: SiTypescript,
-    'Node.js': SiNodedotjs,
-    'Tailwind CSS': SiTailwindcss,
-    MongoDB: SiMongodb,
-    Git: SiGit,
-    JavaScript: SiJavascript,
-    HTML5: SiHtml5,
-    CSS3: SiCss3,
-    Firebase: SiFirebase,
-    Zustand: GiAbstract089,
-    'VS Code': SiVisualstudiocode,
-    Figma: SiFigma,
-    Vercel: SiVercel,
-    Ubuntu: SiUbuntu,
-    Postman: SiPostman,
-    Docker: SiDocker,
-};
 const mainStack = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Tailwind CSS', 'MongoDB'] as const;
 const featured = [
     {
@@ -389,13 +351,7 @@ function About() {
     return (
         <section className="container-x chapter split-layout portrait" id="about">
             <figure>
-                <Image
-                    src="/majba.png"
-                    width={959}
-                    height={1280}
-                    sizes="(max-width: 760px) 75vw, 380px"
-                    alt={name}
-                />
+                <Portrait />
                 <figcaption>
                     Dhaka, Bangladesh <Postmark />
                 </figcaption>
@@ -430,7 +386,7 @@ function About() {
 }
 function Study() {
     return (
-        <section className="container-x chapter study">
+        <section id="education" className="container-x chapter study">
             <h2>
                 Education &amp; research<span>.</span>
             </h2>

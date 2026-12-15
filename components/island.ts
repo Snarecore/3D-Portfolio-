@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { cvBoard, stops } from '../content';
+import { scenery } from './world/scenery';
 
 export const hills = [
     [0, 0, 6.85, 5.55, 0.28],
@@ -20,14 +21,14 @@ export function height(x: number, z: number) {
 
 // Follow the visible stair treads instead of the hill underneath them.
 export function walkingHeight(x: number, z: number) {
-    const ground = height(x, z);
+    const ground = Math.max(0.28, height(x, z));
     const stairs = 0.41 + T.MathUtils.clamp((-z - 0.9) / 0.19, 0, 11) * 0.132;
     const blend = 1 - T.MathUtils.smoothstep(Math.abs(x + 0.65), 0.36, 0.58);
     if (z > -0.8 || z < -3.1) return ground;
     return T.MathUtils.lerp(ground, Math.max(ground + 0.04, stairs), blend);
 }
 
-export function island() {
+export function island(full: boolean) {
     const scene = new T.Group(),
         land = new T.Group();
     const anim: ((time: number) => void)[] = [];
@@ -182,7 +183,7 @@ export function island() {
         );
     }
     function pine(x: number, z: number, s: number) {
-        const y = height(x, z);
+        const y = Math.max(0.28, height(x, z));
         cyl(x, y + 0.28 * s, z, 0.058 * s, 0.082 * s, 0.6 * s, wood, 6);
         const col = [0x135843, 0x167358, 0x326739, 0x277859, 0x194d43][Math.floor(rand() * 5)];
         for (let i = 0; i < 3; i++)
@@ -260,6 +261,15 @@ export function island() {
     const board = group(cvBoard.x, height(cvBoard.x, cvBoard.z), cvBoard.z);
     board.rotation.y = 0.52;
     for (const side of [-1, 1]) box(side * 0.31, 0.55, 0, 0.08, 1.2, 0.1, wood, board);
+    const glass = box(0, 0.85, 0.14, 0.82, 0.8, 0.025, white, board);
+    glass.material = new T.MeshStandardMaterial({
+        color: 0x91efff,
+        opacity: 0.22,
+        transparent: true,
+        roughness: 0.08,
+    });
+    board.updateWorldMatrix(true, false);
+    scene.attach(glass);
     box(0, 0.85, 0, 0.92, 0.86, 0.12, navy, board);
     box(0, 1.31, 0, 1.04, 0.09, 0.26, red, board);
     box(0, 0.85, 0.07, 0.68, 0.73, 0.03, white, board);
@@ -311,6 +321,7 @@ export function island() {
     const lamp = group(-0.65, 6.12, -3.45, scene);
     cyl(0, 0, 0.46, 0.115, 0.115, 0.06, 0xfff9a2, 8, lamp).rotation.x = Math.PI / 2;
     anim.push((t) => (lamp.rotation.y = t * 1.42));
+    const panes: T.Mesh[] = [];
     function house(x: number, z: number, s: number, roof: number, c: number, angle: number) {
         const g = group(x, height(x, z), z);
         g.rotation.y = angle;
@@ -319,7 +330,7 @@ export function island() {
         for (const k of [-1, 1]) {
             box(0, 1.22, 0.343 * k, 1.78, 0.116, 0.88, roof, g).rotation.x = k * 0.603;
             box(0.785, 0.58, 0, 0.04, 0.41, 0.42, navy, g);
-            box(0.44 * k, 0.55, 0.559, 0.29, 0.34, 0.045, navy, g);
+            panes.push(box(0.44 * k, 0.55, 0.559, 0.29, 0.34, 0.045, navy, g));
             box(0.44 * k, 0.55, 0.59, 0.03, 0.33, 0.02, white, g);
             box(0.44 * k, 0.55, 0.59, 0.28, 0.03, 0.02, white, g);
         }
@@ -343,7 +354,16 @@ export function island() {
     house(2.65, 3.65, 0.62, red, white, -0.42);
     const shop = house(-2.66, 3.55, 0.68, teal, 0xffd999, 0.36);
     for (let i = 0; i < 6; i++)
-        box(-0.625 + i * 0.25, 0.97, 0.74, 0.25, 0.09, 0.45, i % 2 ? white : teal, shop).rotation.x = 0.36;
+        box(
+            -0.625 + i * 0.25,
+            0.97,
+            0.74,
+            0.25,
+            0.09,
+            0.45,
+            i % 2 ? white : teal,
+            shop,
+        ).rotation.x = 0.36;
     const radio = group(-4.4, 0.95, -3.1);
     for (const k of [-1, 1]) {
         line([k * 0.4, 0, 0], [0, 2.77, 0], 0.071, red, radio);
@@ -368,14 +388,16 @@ export function island() {
         blade.rotation.z = (tau * i) / 4;
         box(0, 0.68, 0, 0.065, 1.36, 0.052, wood, blade);
         box(0.12, 0.9, 0, 0.22, 0.93, 0.045, white, blade);
-        for (let j = 0; j < 5; j++) box(0.12, 0.5 + j * 0.19, 0.03, 0.24, 0.023, 0.025, wood, blade);
+        for (let j = 0; j < 5; j++)
+            box(0.12, 0.5 + j * 0.19, 0.03, 0.24, 0.023, 0.025, wood, blade);
     }
     anim.push((t) => (rotor.rotation.z = -t * 0.54));
     for (let j = 0; j < 12; j++) {
         const z = 4.65 + j * 0.195;
         box(1.45, 0.18, z, 0.92, 0.13, 0.178, j % 2 ? 0xb57340 : 0xb88151);
         if (j % 5 === 0)
-            for (const side of [-1, 1]) cyl(1.45 + side * 0.44, 0.11, z, 0.077, 0.077, 0.83, wood, 7);
+            for (const side of [-1, 1])
+                cyl(1.45 + side * 0.44, 0.11, z, 0.077, 0.077, 0.83, wood, 7);
     }
     function yacht(x: number, z: number, s: number) {
         const g = group(x, -0.16, z, scene);
@@ -437,6 +459,10 @@ export function island() {
             g.rotation.x = 0.18 * Math.sin(t * 4 + j);
         });
     }
+    const walker = group(0, 0, 0, scene);
+    const updateScenery = full
+        ? scenery({ scene, walker, panes, box, cyl, group, pine, height: walkingHeight })
+        : undefined;
     // Bake stationary architecture into one draw call, retaining per-face colors.
     land.updateMatrixWorld(true);
     const geos: T.BufferGeometry[] = [];
@@ -460,7 +486,6 @@ export function island() {
     terrain.receiveShadow = terrain.castShadow = true;
     scene.add(terrain);
     geos.forEach((g) => g.dispose());
-    const walker = group(0, 0, 0, scene);
     const arms = [-1, 1].map((k) => {
         const arm = group(0.247 * k, 0.635, 0, walker);
         box(0, -0.165, 0, 0.13, 0.33, 0.2, yellow, arm);
@@ -474,11 +499,17 @@ export function island() {
     });
     cyl(0, 0.48, 0, 0.21, 0.24, 0.42, yellow, 8, walker);
     box(0, 0.52, -0.22, 0.32, 0.34, 0.15, teal, walker);
-    box(0, 0.86, 0, 0.46, 0.41, 0.435, 0xc78152, walker);
-    box(0, 0.89, -0.14, 0.48, 0.25, 0.18, navy, walker);
-    for (const k of [-1, 1]) box(k * 0.108, 0.87, 0.22, 0.047, 0.064, 0.02, navy, walker);
-    cyl(0, 1.10, 0, 0.22, 0.372, 0.21, red, 12, walker);
-    box(0, 1, 0.205, 0.44, 0.052, 0.24, red, walker);
+    const head = group(0, 0.86, 0, walker);
+    box(0, 0, 0, 0.46, 0.41, 0.435, 0xc78152, head);
+    box(0, 0.03, -0.14, 0.48, 0.25, 0.18, navy, head);
+    for (const k of [-1, 1]) {
+        box(k * 0.108, 0.01, 0.22, 0.047, 0.064, 0.02, navy, head);
+        box(0.063 * k, 0.61, 0.225, 0.022, 0.16, 0.018, white, walker);
+        box(0, -0.35, 0.03, 0.19, 0.046, 0.26, white, legs[k === 1 ? 1 : 0]);
+    }
+    cyl(0, 0.24, 0, 0.22, 0.372, 0.21, red, 12, head);
+    box(0, 0.14, 0.205, 0.44, 0.052, 0.24, red, head);
+    box(0, 0.675, -0.133, 0.46, 0.16, 0.28, yellow, walker);
     const wings = group(0, 0.72, -0.16, walker);
     for (const k of [-1, 1]) {
         const edge = [k * 1.53, 0.25, -0.62],
@@ -502,5 +533,5 @@ export function island() {
     }
     wings.visible = false;
     walker.visible = false;
-    return { scene, walker, legs, arms, wings, anim };
+    return { scene, walker, legs, arms, wings, head, anim, updateScenery };
 }

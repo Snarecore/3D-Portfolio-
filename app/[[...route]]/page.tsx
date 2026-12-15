@@ -15,6 +15,7 @@ import {
 import { profile, projects, work, skills, filters, slugRoutes, name, Project } from '../../content';
 import { Nav, Logo, Clock, CopyEmail } from '../../components/Navigation';
 import { CV } from '../../components/CV';
+import { Portrait } from '../../components/Portrait';
 import { Home } from '../../components/Home';
 import World from '../../components/World';
 import Arrival from '../../components/Arrival';
@@ -252,7 +253,7 @@ function Standard({ path }: { path: string[] }) {
             )}
             {route === 'about' && (
                 <div className="bio-page">
-                    <img src="/majba.png" alt={name} />
+                    <Portrait />
                     <article>
                         <h2>
                             Hi, I’m Majba<span>.</span>

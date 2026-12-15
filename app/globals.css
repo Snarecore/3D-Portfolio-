@@ -483,13 +483,27 @@ nav a[aria-current]::after {
     border-top: 1px solid var(--line);
     padding: 70px 0;
 }
-.bio-page img {
-    object-fit: cover;
-    object-position: 50% 20%;
+.zia-portrait {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     width: 100%;
-    background: #b7d6cf;
-    aspect-ratio: 1.12;
-    border-radius: 22px;
+    background: #d8c8af;
+}
+.zia-portrait::before {
+    content: '';
+    position: absolute;
+    inset: -2%;
+    z-index: -1;
+    background:
+        linear-gradient(175deg, #fbf6ed66, #f8ede82b 35%, #14353166 70%),
+        url('/dhaka-rooftops.webp') center / cover no-repeat;
+    filter: saturate(0.52) blur(2px);
+}
+.zia-portrait svg {
+    display: block;
+    width: 100%;
+    filter: drop-shadow(4px 8px 12px #30241829);
 }
 .project-info h2 {
     margin: 18px 0 22px;
@@ -574,8 +588,8 @@ footer > div > span {
 .bio-page {
     align-items: start;
 }
-.bio-page img {
-    aspect-ratio: 3/4;
+.bio-page .zia-portrait {
+    border-radius: 22px;
     position: sticky;
     top: 116px;
 }

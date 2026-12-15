@@ -360,12 +360,6 @@
     padding: 14px;
     border: 1px solid #e9eadf;
 }
-.portrait img {
-    aspect-ratio: 1/1.08;
-    object-fit: cover;
-    object-position: 50% 15%;
-    width: 100%;
-}
 .portrait figcaption {
     color: #1a3931;
     font-size: 22px;

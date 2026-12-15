@@ -5,10 +5,12 @@ import Link from 'next/link';
 import {
     ArrowUpRight,
     RotateCcw,
-    ChevronUp,
-    ChevronDown,
-    ChevronLeft,
-    ChevronRight,
+    Camera,
+    Sun,
+    Moon,
+    Sunset,
+    Clock,
+    Download,
     Map as MapIcon,
     Footprints,
     Volume2,
@@ -31,9 +33,27 @@ import {
     Maximize2,
 } from 'lucide-react';
 import { CVPreview } from './CV';
-import { cvBoard, projects, stops, profile, pages } from '../content';
+import { Chart, Stick } from './world/Controls';
+import {
+    stops,
+    detail,
+    slug,
+    secret,
+    treasureIndex,
+    isCharacter,
+    allBadges,
+    rides,
+    skies,
+    mapX,
+    mapY,
+    tokens,
+    type Ride,
+    type Sky,
+} from './world/atlas';
+import { createSoundscape } from './world/sound';
+import { cvBoard, projects, pages } from '../content';
 import type { Commands, Flight, Mode } from './engine';
-import { Demo } from './Demo';
+import { Destination } from './world/Destination';
 
 const blank = { time: 0, rings: 0, direction: 0, distance: 0 };
 const dirs = ['arrowup', 'arrowleft', 'arrowdown', 'arrowright'];
@@ -48,6 +68,13 @@ export default function World({ full = false }: { full?: boolean }) {
         zoom: 0,
         target: -1,
         keys: new Set(),
+        stick: { x: 0, z: 0 },
+        sky: 'Auto',
+        ride: 'Walk',
+        found: 0,
+        unlocked: false,
+        photo: false,
+        capture: false,
     });
     const [mode, setMode] = useState<Mode>('overview'),
         [selected, setSelected] = useState(-1),
@@ -56,8 +83,17 @@ export default function World({ full = false }: { full?: boolean }) {
         [help, setHelp] = useState(false),
         [ready, setReady] = useState(false),
         [error, setError] = useState(false);
+    const [sky, setSky] = useState<Sky>('Auto');
+    const [ride, setRide] = useState<Ride>('Walk');
+    const [photo, setPhoto] = useState(false);
+    const [music, setMusic] = useState(true);
+    const [found, setFound] = useState(0);
+    const [unlocked, setUnlocked] = useState(false);
+    const [notice, setNotice] = useState('');
+    const [area, setArea] = useState('');
+    const soundscape = useRef<ReturnType<typeof createSoundscape> | null>(null);
+    const playMusic = useRef(true);
     const [cvOpen, setCvOpen] = useState(false);
-    const [preview, setPreview] = useState(false);
     const [sound, setSound] = useState(false),
         [volume, setVolume] = useState(0.45),
         [reduce, setReduce] = useState(false);
@@ -70,6 +106,27 @@ export default function World({ full = false }: { full?: boolean }) {
         rings = useRef(0);
     const panel = useRef<HTMLDivElement>(null),
         soundLevel = useRef(0);
+    const SkyIcon = { Auto: Clock, Morning: Sun, Sunset, Night: Moon }[sky];
+    function lighting(value: Sky) {
+        setSky(value);
+        cmd.current.sky = value;
+        preferences.setItem('island-sky', value);
+    }
+    function transport(value: Ride) {
+        setRide(value);
+        cmd.current.ride = value;
+    }
+    function photography(value: boolean) {
+        cmd.current.photo = value;
+        setPhoto(value);
+        cmd.current.keys.clear();
+        cmd.current.stick.x = cmd.current.stick.z = 0;
+    }
+    useEffect(() => {
+        if (!notice) return;
+        const timeout = setTimeout(() => setNotice(''), 3000);
+        return () => clearTimeout(timeout);
+    }, [notice]);
     function beep(freq: number, force = false) {
         if (!soundLevel.current && !force) return;
         try {
@@ -87,11 +144,16 @@ export default function World({ full = false }: { full?: boolean }) {
         } catch {}
     }
     function visit(i: number) {
+        if (i === secret && !cmd.current.unlocked) return;
+        if (i === treasureIndex) {
+            setUnlocked(true);
+            cmd.current.unlocked = true;
+            preferences.setItem('island-key', 'yes');
+        }
         if (stops[i] === cvBoard) {
             setCvOpen(true);
             return;
         }
-        setPreview(false);
         setSelected(i);
         cmd.current.selected = i;
         setMenu(false);
@@ -100,12 +162,7 @@ export default function World({ full = false }: { full?: boolean }) {
             beep(460 + i * 22);
             if (i < projects.length) setSeen((old) => (old.includes(i) ? old : [...old, i]));
         }
-        if (full)
-            history.replaceState(
-                null,
-                '',
-                i < 0 ? '/world' : '/world?project=' + (projects[i]?.slug ?? 'contact'),
-            );
+        if (full) history.replaceState(null, '', i < 0 ? '/world' : '/world?project=' + slug(i));
     }
     function change(m: Mode, target = -1) {
         const ctl = cmd.current;
@@ -117,6 +174,8 @@ export default function World({ full = false }: { full?: boolean }) {
         ctl.mode = m;
         ctl.target = target;
         ctl.keys.clear();
+        ctl.stick.x = ctl.stick.z = 0;
+        if (target >= 0 || m === 'race' || m === 'fly' || m === 'overview') transport('Walk');
         ctl.reset++;
         setFinish(false);
         setScore(blank);
@@ -131,7 +190,10 @@ export default function World({ full = false }: { full?: boolean }) {
         c.reduce = reduce;
         c.paused = cvOpen || menu || help || finish || selected >= 0;
         soundLevel.current = sound ? volume : 0;
-        if (c.paused) c.keys.clear();
+        if (c.paused) {
+            c.keys.clear();
+            c.stick.x = c.stick.z = 0;
+        }
         if (menu || help || selected >= 0 || finish) panel.current?.focus({ preventScroll: true });
     }, [cvOpen, menu, help, finish, selected, reduce, sound, volume]);
     useEffect(() => {
@@ -143,6 +205,14 @@ export default function World({ full = false }: { full?: boolean }) {
                     matchMedia('(prefers-reduced-motion: reduce)').matches),
         );
         if (full) {
+            const skySetting =
+                skies.find((value) => value === preferences.getItem('island-sky')) ?? 'Auto';
+            cmd.current.sky = skySetting;
+            setSky(skySetting);
+            cmd.current.unlocked = preferences.getItem('island-key') === 'yes';
+            setUnlocked(cmd.current.unlocked);
+            cmd.current.found = Number(preferences.getItem('island-badges')) & allBadges;
+            setFound(cmd.current.found);
             setBest(Number(preferences.getItem('island-best')) || 0);
             try {
                 setSeen(
@@ -152,10 +222,16 @@ export default function World({ full = false }: { full?: boolean }) {
                 );
             } catch {}
             const query = new URLSearchParams(location.search).get('project');
-            const n =
-                query === 'contact' ? projects.length : projects.findIndex((p) => p.slug === query);
+            const n = stops.findIndex((_, i) => slug(i) === query);
             if (n >= 0) visit(n);
         }
+        function visibility() {
+            const ctx = audio.current;
+            if (!ctx) return;
+            if (document.hidden) void ctx.suspend();
+            else if (soundLevel.current) void ctx.resume();
+        }
+        document.addEventListener('visibilitychange', visibility);
         const root = host.current!;
         function fallback() {
             if (active) setError(true);
@@ -167,6 +243,22 @@ export default function World({ full = false }: { full?: boolean }) {
                 stop = startEngine(root, full, cmd.current, {
                     ready: () => setReady(true),
                     near: setNear,
+                    place: (name) => {
+                        setArea(name);
+                        setNotice(name);
+                    },
+                    collect: (mask, name) => {
+                        setFound(mask);
+                        preferences.setItem('island-badges', String(mask));
+                        beep(860);
+                        setNotice(
+                            mask === allBadges
+                                ? 'All three badges collected'
+                                : name + ' badge collected',
+                        );
+                    },
+                    sound: (speed, surface) =>
+                        soundscape.current?.(soundLevel.current, speed, surface, playMusic.current),
                     race: (s, done) => {
                         setScore(s);
                         if (s.rings > rings.current) {
@@ -192,13 +284,20 @@ export default function World({ full = false }: { full?: boolean }) {
             });
         return () => {
             active = false;
+            document.removeEventListener('visibilitychange', visibility);
             root.removeEventListener('webglcontextlost', fallback, true);
             stop?.();
             void audio.current?.close();
+            audio.current = null;
+            soundscape.current = null;
         };
     }, [full]);
     useEffect(() => {
         if (full && seen.length) preferences.setItem('island-stamps', JSON.stringify(seen));
+        if (full && seen.length === projects.length && !preferences.getItem('island-explorer')) {
+            preferences.setItem('island-explorer', 'yes');
+            setNotice('Achievement unlocked · Island explorer');
+        }
     }, [seen, full]);
     useEffect(() => {
         if (!full) return;
@@ -206,9 +305,17 @@ export default function World({ full = false }: { full?: boolean }) {
         function key(e: KeyboardEvent) {
             if (cvOpen || e.altKey || e.metaKey || e.ctrlKey) return;
             const k = e.key.toLowerCase();
+            if (c.photo) {
+                if (e.repeat) return;
+                if (k === 'escape' || k === 'p') photography(false);
+                if (k === 'enter' && !(e.target instanceof HTMLButtonElement)) c.capture = true;
+                return;
+            }
             if (k === 'tab' && c.paused && panel.current) {
                 const nodes = Array.from(
-                    panel.current.querySelectorAll<HTMLElement>('a,button,input'),
+                    panel.current.querySelectorAll<HTMLElement>(
+                        'a,button,input,select,[tabindex="0"]',
+                    ),
                 );
                 const first = nodes[0],
                     last = nodes[nodes.length - 1];
@@ -245,6 +352,9 @@ export default function World({ full = false }: { full?: boolean }) {
             }
             c.keys.add(k);
             if (e.repeat) return;
+            if (k === 'p' && mode !== 'race') photography(true);
+            if (k === 'v' && mode === 'walk')
+                transport(rides[(rides.indexOf(c.ride) + 1) % rides.length]);
             if (k === 'm' && mode !== 'race') toggleMap();
             if (k === 'f' && mode !== 'race') change(mode === 'fly' ? 'walk' : 'fly');
             if (k === 'e' && near >= 0 && mode === 'walk') visit(near);
@@ -258,7 +368,10 @@ export default function World({ full = false }: { full?: boolean }) {
             if (/^[0-9]$/.test(k) && mode !== 'race') visit(k === '0' ? 9 : +k - 1);
         }
         const release = (e: KeyboardEvent) => c.keys.delete(e.key.toLowerCase()),
-            blur = () => c.keys.clear();
+            blur = () => {
+                c.keys.clear();
+                c.stick.x = c.stick.z = 0;
+            };
         window.addEventListener('keydown', key);
         window.addEventListener('keyup', release);
         window.addEventListener('blur', blur);
@@ -270,11 +383,14 @@ export default function World({ full = false }: { full?: boolean }) {
     }, [cvOpen, full, mode, near, menu, help, selected, finish, ready, error]);
     const race = mode === 'race',
         moving = mode === 'walk' || mode === 'fly' || race;
-    const current = projects[selected],
-        map = mode === 'map';
+    const map = mode === 'map';
     const paused = selected >= 0 || menu || help || finish;
     const toggleSound = () => {
-        if (!sound) beep(650, true);
+        if (!sound) {
+            beep(650, true);
+            if (audio.current && !soundscape.current)
+                soundscape.current = createSoundscape(audio.current);
+        }
         setSound(!sound);
     };
     function hold(k: string) {
@@ -291,7 +407,7 @@ export default function World({ full = false }: { full?: boolean }) {
         };
     }
     return (
-        <div className={full ? 'world' : 'mini-world'}>
+        <div className={full ? 'world' + (photo ? ' photo-mode' : '') : 'mini-world'}>
             {cvOpen && <CVPreview onClose={() => setCvOpen(false)} />}
             <div
                 className={
@@ -306,13 +422,25 @@ export default function World({ full = false }: { full?: boolean }) {
                 {stops.map((s, i) =>
                     full ? (
                         <button
+                            hidden={
+                                (i === secret && !unlocked) ||
+                                i === treasureIndex ||
+                                (!map && isCharacter(i))
+                            }
+                            disabled={i === secret && !unlocked}
                             key={i}
                             data-pin={i}
-                            className={'pin ' + (seen.includes(i) ? 'visited' : '')}
+                            className={
+                                'pin ' +
+                                (seen.includes(i) ? 'visited' : '') +
+                                (detail(i) ? ' destination' : '')
+                            }
                             onClick={() => visit(i)}
                             aria-label={s.title}
                         >
-                            {s === cvBoard ? (
+                            {detail(i) ? (
+                                detail(i).icon
+                            ) : s === cvBoard ? (
                                 'CV'
                             ) : i === projects.length ? (
                                 <Flag size={15} />
@@ -323,7 +451,7 @@ export default function World({ full = false }: { full?: boolean }) {
                             )}
                             <span>{s.title}</span>
                         </button>
-                    ) : s === cvBoard ? null : (
+                    ) : s === cvBoard || detail(i) ? null : (
                         <Link
                             href={projects[i] ? '/projects/' + projects[i].slug : '/contact'}
                             className="point"
@@ -337,12 +465,14 @@ export default function World({ full = false }: { full?: boolean }) {
                 )}
                 {full && (
                     <div className={'minimap ' + (moving && !paused ? 'visible' : '')}>
+                        <Chart />
                         <i data-you />
                         {stops.map((s, i) => (
                             <button
                                 aria-label={'Visit ' + s.title}
                                 key={i}
-                                style={{ left: 50 + s.x * 5.58 + '%', top: 50 + s.z * 6.3 + '%' }}
+                                hidden={i === treasureIndex || (i === secret && !unlocked)}
+                                style={{ left: mapX(s.x) + '%', top: mapY(s.z) + '%' }}
                                 onClick={() => {
                                     if (!race) visit(i);
                                 }}
@@ -387,6 +517,29 @@ export default function World({ full = false }: { full?: boolean }) {
                 </>
             ) : (
                 <>
+                    {photo && (
+                        <div className="photo-tools">
+                            <button className="btn" onClick={() => (cmd.current.capture = true)}>
+                                <Download /> Save photo
+                            </button>
+                            <button
+                                className="glass"
+                                aria-label="Exit photo mode"
+                                onClick={() => photography(false)}
+                            >
+                                <X />
+                            </button>
+                        </div>
+                    )}
+                    {notice &&
+                        !paused &&
+                        !photo &&
+                        (moving || notice.startsWith('Achievement')) &&
+                        !race && (
+                            <div key={notice} className="island-notice" role="status">
+                                {notice}
+                            </div>
+                        )}
                     <div className="world-top">
                         <Link className="glass" href="/" aria-label="Home">
                             <Home />
@@ -402,6 +555,26 @@ export default function World({ full = false }: { full?: boolean }) {
                             <Menu />
                         </button>
                         <div className="grow" />
+                        {!race && (
+                            <button
+                                className="glass"
+                                aria-label="Photo mode"
+                                onClick={() => photography(true)}
+                            >
+                                <Camera />
+                            </button>
+                        )}
+                        <button
+                            className="glass"
+                            aria-label={'Sky: ' + sky}
+                            title={'Sky: ' + sky}
+                            onClick={() => {
+                                const next = skies[(skies.indexOf(sky) + 1) % skies.length];
+                                lighting(next);
+                            }}
+                        >
+                            <SkyIcon />
+                        </button>
                         {!race && (
                             <button
                                 className="glass"
@@ -434,11 +607,16 @@ export default function World({ full = false }: { full?: boolean }) {
                         <>
                             {!moving && (
                                 <div className="world-heading">
-                                    <small>MAJBA’S ISLAND</small>
-                                    <strong>{map ? 'Project map' : 'Explore my work'}</strong>
+                                    <small>MAJBA’S ARCHIPELAGO</small>
+                                    <strong>{map ? 'Island map' : 'Explore my work'}</strong>
                                     <span>
                                         {' '}
-                                        {seen.length} / {projects.length} projects visited
+                                        {seen.length === projects.length
+                                            ? '★ Island explorer'
+                                            : seen.length +
+                                              ' / ' +
+                                              projects.length +
+                                              ' projects visited'}
                                     </span>
                                 </div>
                             )}
@@ -490,19 +668,41 @@ export default function World({ full = false }: { full?: boolean }) {
                                         </>
                                     ) : map ? (
                                         <div className="map-list">
-                                            {stops.map((s, i) => (
-                                                <button onClick={() => visit(i)} key={i}>
-                                                    {s === cvBoard
-                                                        ? ''
-                                                        : i === projects.length
-                                                          ? '⚑'
-                                                          : i + 1}{' '}
-                                                    {s.title}
-                                                </button>
-                                            ))}
+                                            {stops.map((s, i) =>
+                                                i === treasureIndex ||
+                                                (i === secret && !unlocked) ? null : (
+                                                    <button onClick={() => visit(i)} key={i}>
+                                                        {detail(i)
+                                                            ? detail(i).icon
+                                                            : s === cvBoard
+                                                              ? ''
+                                                              : i === projects.length
+                                                                ? '⚑'
+                                                                : i + 1}{' '}
+                                                        {s.title}
+                                                    </button>
+                                                ),
+                                            )}
                                         </div>
                                     ) : (
                                         <>
+                                            {mode === 'walk' && (
+                                                <div
+                                                    className="ride-picker"
+                                                    role="group"
+                                                    aria-label="Transport"
+                                                >
+                                                    {rides.map((r) => (
+                                                        <button
+                                                            key={r}
+                                                            aria-pressed={ride === r}
+                                                            onClick={() => transport(r)}
+                                                        >
+                                                            {r}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            )}
                                             {mode === 'walk' && near >= 0 && (
                                                 <button
                                                     className="btn primary"
@@ -576,22 +776,11 @@ export default function World({ full = false }: { full?: boolean }) {
                             )}
                             {moving && (
                                 <div className="touch-pad">
-                                    {[ChevronUp, ChevronLeft, ChevronDown, ChevronRight].map(
-                                        (Icon, i) => (
-                                            <button
-                                                aria-label={dirs[i]}
-                                                className="glass"
-                                                {...hold(dirs[i])}
-                                                key={i}
-                                            >
-                                                <Icon />
-                                            </button>
-                                        ),
-                                    )}
-                                    <button className="glass" {...hold('shift')}>
+                                    <Stick control={cmd.current} />
+                                    <button className="glass boost" {...hold('shift')}>
                                         Boost
                                     </button>
-                                    {mode === 'walk' && (
+                                    {mode === 'walk' && ride === 'Walk' && (
                                         <button aria-label="Jump" className="glass" {...hold(' ')}>
                                             <ArrowUp />
                                         </button>
@@ -636,67 +825,13 @@ export default function World({ full = false }: { full?: boolean }) {
                                     <X />
                                 </button>
                                 {selected >= 0 ? (
-                                    <>
-                                        <small>{stops[selected].place}</small>
-                                        <h2>{stops[selected].title}</h2>
-                                        {current ? (
-                                            <>
-                                                {preview ? (
-                                                    <Demo key={current.slug} project={current} />
-                                                ) : (
-                                                    <>
-                                                        <img
-                                                            className="panel-image"
-                                                            src={current.screens[0].src}
-                                                            alt={current.screens[0].caption}
-                                                        />
-                                                        <p>{current.story}</p>
-                                                        <div className="tags">
-                                                            {current.tech.map((x) => (
-                                                                <span key={x}>{x}</span>
-                                                            ))}
-                                                        </div>
-                                                    </>
-                                                )}
-                                                <button
-                                                    className="preview-toggle"
-                                                    onClick={() => setPreview(!preview)}
-                                                >
-                                                    {preview
-                                                        ? 'Back to summary'
-                                                        : 'Try interactive preview'}{' '}
-                                                    <ArrowUpRight size={16} />
-                                                </button>
-                                            </>
-                                        ) : (
-                                            <p>
-                                                Reach me at{' '}
-                                                <a href={'mailto:' + profile.email}>
-                                                    {profile.email}
-                                                </a>
-                                            </p>
-                                        )}
-                                        <div className="flex flex-wrap gap-2">
-                                            <button
-                                                className="btn"
-                                                onClick={() => change('walk', selected)}
-                                            >
-                                                <Plane />
-                                                Fly here
-                                            </button>
-                                            <Link
-                                                className="btn primary"
-                                                href={
-                                                    current
-                                                        ? '/projects/' + current.slug
-                                                        : '/contact'
-                                                }
-                                            >
-                                                {current ? 'View project' : 'Contact'}{' '}
-                                                <ArrowUpRight />
-                                            </Link>
-                                        </div>
-                                    </>
+                                    <Destination
+                                        key={selected}
+                                        index={selected}
+                                        visit={visit}
+                                        fly={() => change('walk', selected)}
+                                        seen={seen}
+                                    />
                                 ) : finish ? (
                                     <>
                                         <small>6 / 6 RINGS</small>
@@ -739,6 +874,49 @@ export default function World({ full = false }: { full?: boolean }) {
                                     <>
                                         <small>Island guide</small>
                                         <h2>Controls</h2>
+                                        <label>
+                                            Sky
+                                            <select
+                                                value={sky}
+                                                onChange={(e) => lighting(e.target.value as Sky)}
+                                            >
+                                                {skies.map((x) => (
+                                                    <option key={x}>{x}</option>
+                                                ))}
+                                            </select>
+                                        </label>
+                                        <p>
+                                            {area || 'Main Island'} ·{' '}
+                                            {seen.length === projects.length
+                                                ? '★ Island explorer'
+                                                : seen.length +
+                                                  ' / ' +
+                                                  projects.length +
+                                                  ' projects'}
+                                        </p>
+                                        <div className="tags">
+                                            {tokens.map((token, i) => (
+                                                <span key={token.name}>
+                                                    {found & (1 << i) ? '✓' : '○'} {token.name}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <p>
+                                            Walk through the three badges. Ask Mira near the pier
+                                            for a treasure clue. Use V to change transport, P for
+                                            photo mode and Enter to save a photo.
+                                        </p>
+                                        <label>
+                                            Background music
+                                            <input
+                                                type="checkbox"
+                                                checked={music}
+                                                onChange={(e) => {
+                                                    setMusic(e.target.checked);
+                                                    playMusic.current = e.target.checked;
+                                                }}
+                                            />
+                                        </label>
                                         <p>
                                             <Mouse className="inline" size={18} /> Drag to turn the
                                             camera. Scroll or use + and − to zoom. Select any
@@ -751,7 +929,7 @@ export default function World({ full = false }: { full?: boolean }) {
                                         </p>
                                         <p>
                                             In Ring run, follow the arrow through six gold rings.
-                                            Use the direction buttons on touch screens.
+                                            Drag the joystick on touch screens.
                                         </p>
                                         <label>
                                             Sound effects{' '}
