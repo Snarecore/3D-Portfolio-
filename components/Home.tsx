@@ -5,7 +5,6 @@ import {
     ArrowRight,
     ArrowUpRight,
     Box,
-    Download,
     MapPin,
     Plus,
     Mail,
@@ -39,6 +38,7 @@ import {
 import { GiAbstract089 } from 'react-icons/gi';
 import { technologies, tools } from '../data/skills.json';
 import { profile, name, projects, work } from '../content';
+import { CV } from './CV';
 import World from './World';
 import { Clock, CopyEmail } from './Navigation';
 import { PartitionPlayground } from './Demo';
@@ -87,18 +87,6 @@ const fashion = projects.find((p) => p.slug === 'fashion-time')!;
 const otherProjects = projects.filter(
     (p) => p !== partition && p !== fashion && !featured.some((f) => f.title === p.title),
 );
-
-export function CV() {
-    return (
-        <a
-            className="btn outline-btn"
-            href={profile.resume}
-            download="Kazi-Ziaur-Rahman-Majba-CV.pdf"
-        >
-            <Download /> Download CV
-        </a>
-    );
-}
 
 function Hero() {
     return (

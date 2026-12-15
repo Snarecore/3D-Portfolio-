@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { height, island } from './island';
+import { height, island, walkingHeight } from './island';
 import { stops } from '../content';
 
 export type Mode = 'overview' | 'walk' | 'fly' | 'race' | 'map';
@@ -43,7 +43,7 @@ export function startEngine(
     root.prepend(canvas);
     const stage = new T.Scene(),
         camera = new T.PerspectiveCamera(32, 1, 0.08, 180);
-    const { scene, walker, wings, legs, anim } = island();
+    const { scene, walker, wings, legs, arms, anim } = island();
     stage.add(scene, new T.HemisphereLight(0xfff6e9, 0xffe0ce, 1.77));
     const sun = new T.DirectionalLight(0xfff1d2, 2.33);
     sun.position.set(-7, 14, 6);
@@ -131,6 +131,8 @@ export function startEngine(
         projected = new T.Vector3();
     const w = walker.position;
     w.set(1.45, 0.28, 4.9);
+    const velocity = new T.Vector2();
+    let stride = 0;
     let prevMode: Mode = 'overview',
         reset = -1,
         vy = 0,
@@ -153,6 +155,7 @@ export function startEngine(
         const moving = mode === 'walk' || flying;
         if (c.reset !== reset || prevMode !== mode) {
             near = -1;
+            velocity.set(0, 0);
             if (!moving || !['fly', 'walk'].includes(prevMode) || race) {
                 yaw = moving ? 0 : -0.23;
                 pitch = moving ? 0.48 : 0.55;
@@ -200,6 +203,7 @@ export function startEngine(
             goal.y = 0;
             r = dist * 1.21;
         } else if (moving) {
+            if (c.paused) velocity.set(0, 0);
             let speed = 0;
             if (!c.paused && selected < 0) {
                 let dx = +pressed('d', 'arrowright') - +pressed('a', 'arrowleft');
@@ -231,25 +235,43 @@ export function startEngine(
                         speed = min(ds / dt, 5.8);
                     }
                 }
+                const walking = !flying && destination < 0;
+                if (walking) {
+                    const response = reduce ? 1 : 1 - Math.exp(-dt * (mag ? 17 : 26));
+                    velocity.x += (ux * speed - velocity.x) * response;
+                    velocity.y += (uz * speed - velocity.y) * response;
+                    if (!mag && velocity.lengthSq() < 0.0025) velocity.set(0, 0);
+                }
                 const prevX = w.x,
                     prevZ = w.z;
-                w.x += ux * dt * speed;
-                w.z += uz * dt * speed;
+                w.x += (walking ? velocity.x : ux * speed) * dt;
+                w.z += (walking ? velocity.y : uz * speed) * dt;
                 const bound = hypot(w.x / (flying ? 8.12 : 6.63), w.z / (flying ? 6.72 : 5.45));
                 if (bound > 1) {
                     w.x /= bound;
                     w.z /= bound;
                 }
-                if (!flying && destination < 0) {
+                if (walking) {
                     for (const stop of stops) {
                         const ax = w.x - stop.x,
                             az = w.z - stop.z,
                             d = hypot(ax, az),
-                            minDist = stop.place === 'Lighthouse' ? 1.03 : 0.72;
-                        if (d < minDist && d > 0.001) {
-                            w.x = stop.x + (ax * minDist) / d;
-                            w.z = stop.z + (az * minDist) / d;
-                        }
+                            minDist =
+                                stop.place === 'Lighthouse'
+                                    ? 1.13
+                                    : stop.place === 'Pier'
+                                      ? 0.58
+                                      : 0.9;
+                        if (d >= minDist) continue;
+                        // Slide along the perimeter even on a nearly head-on approach.
+                        const normal = d > 0.001 ? atan2(az, ax) : Math.PI / 2;
+                        const tangent = velocity.y * cos(normal) - velocity.x * sin(normal);
+                        const assist = mag
+                            ? max(0, velocity.length() * 0.55 - Math.abs(tangent))
+                            : 0;
+                        const slide = normal + ((tangent < 0 ? -1 : 1) * assist * dt) / minDist;
+                        w.x = stop.x + cos(slide) * minDist;
+                        w.z = stop.z + sin(slide) * minDist;
                     }
                     if (pressed(' ') && jump === 0) vy = 4.8;
                     vy -= dt * 13;
@@ -259,18 +281,37 @@ export function startEngine(
                         vy = 0;
                     }
                 }
-                const walkSpeed = hypot(w.x - prevX, w.z - prevZ) / dt;
-                if (walkSpeed > 0.05) walker.rotation.y = atan2(ux, uz);
-                const targetY = flying || destination >= 0 ? 4.05 : height(w.x, w.z) + jump;
-                w.y = T.MathUtils.damp(w.y, targetY, reduce ? 80 : 13, dt);
-                legs.forEach(
-                    (l, i) =>
-                        (l.rotation.x = flying
-                            ? -0.45
-                            : !reduce && walkSpeed > 0.05
-                              ? Math.sin(now * 0.014 + i * Math.PI) * 0.65
-                              : 0),
-                );
+                const distance = hypot(w.x - prevX, w.z - prevZ);
+                if (distance > dt * 0.05) {
+                    const facing = walking ? atan2(w.x - prevX, w.z - prevZ) : atan2(ux, uz);
+                    const delta = facing - walker.rotation.y;
+                    walker.rotation.y +=
+                        atan2(sin(delta), cos(delta)) *
+                        (walking && !reduce ? 1 - Math.exp(-dt * 18) : 1);
+                }
+                const targetY = walking ? walkingHeight(w.x, w.z) : 4.05;
+                w.y = T.MathUtils.damp(w.y, targetY + jump, reduce ? 80 : walking ? 24 : 13, dt);
+                if (walking && !jump) stride += distance * 5.2;
+                const swing =
+                    walking && !reduce && !jump
+                        ? sin(stride) * min(0.82, (distance / dt) * 0.24)
+                        : 0;
+                legs.forEach((leg, i) => {
+                    const step = i ? -swing : swing;
+                    const rate = reduce || !walking ? 80 : 28;
+                    leg.rotation.x = T.MathUtils.damp(
+                        leg.rotation.x,
+                        !walking ? -0.45 : jump ? (i ? 0.42 : -0.55) : step,
+                        rate,
+                        dt,
+                    );
+                    arms[i].rotation.x = T.MathUtils.damp(
+                        arms[i].rotation.x,
+                        -step * 0.76,
+                        rate,
+                        dt,
+                    );
+                });
                 if (race && lastGate < gates.length) {
                     raceTime += dt;
                     raceUpdate += dt;
@@ -306,7 +347,11 @@ export function startEngine(
                 events.near(near);
             }
             goal.set(w.x, w.y + 0.73, w.z);
-            r = (flying ? 9 : 7.6) * zoom;
+            r = 9 * zoom;
+            if (!flying) {
+                tilt = cap(pitch + 0.36, 0.58, 1.38);
+                r = max(5.5, (camera.aspect < 1 ? 10.5 : 9) * zoom);
+            }
             if (race) {
                 tilt = max(0.62, pitch);
                 r = 12 * zoom;
@@ -318,7 +363,7 @@ export function startEngine(
         }
         if (selected >= 0) {
             const p = stops[selected];
-            const lighthouse = selected === stops.length - 1;
+            const lighthouse = p.place === 'Lighthouse';
             goal.set(p.x, height(p.x, p.z) + (lighthouse ? 2.6 : 1), p.z);
             angle = -0.46;
             tilt = 0.5;
@@ -344,9 +389,10 @@ export function startEngine(
                         height(p.x, p.z) +
                             (overhead
                                 ? 0.8
-                                : [1.95, 2.06, 1.7, 2.24, 3.3, 1.64, 1.62, 3.02, 1.43, 1.53, 6.23][
-                                      i
-                                  ]),
+                                : [
+                                      1.95, 2.06, 1.7, 2.24, 3.3, 1.64, 1.62, 3.02, 1.43, 1.53,
+                                      6.23, 1.55,
+                                  ][i]),
                         p.z,
                     )
                     .project(camera);

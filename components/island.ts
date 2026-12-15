@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { stops } from '../content';
+import { cvBoard, stops } from '../content';
 
 export const hills = [
     [0, 0, 6.85, 5.55, 0.28],
@@ -16,6 +16,15 @@ export function height(x: number, z: number) {
         h = Math.max(h, T.MathUtils.smoothstep(1.12 - t, 0, 0.27) * y);
     }
     return h;
+}
+
+// Follow the visible stair treads instead of the hill underneath them.
+export function walkingHeight(x: number, z: number) {
+    const ground = height(x, z);
+    const stairs = 0.41 + T.MathUtils.clamp((-z - 0.9) / 0.19, 0, 11) * 0.132;
+    const blend = 1 - T.MathUtils.smoothstep(Math.abs(x + 0.65), 0.36, 0.58);
+    if (z > -0.8 || z < -3.1) return ground;
+    return T.MathUtils.lerp(ground, Math.max(ground + 0.04, stairs), blend);
 }
 
 export function island() {
@@ -223,8 +232,11 @@ export function island() {
         [1.65, 3.5],
         [1.4, 5.5],
     ]);
-    for (let i = 0; i < 12; i++)
-        box(-0.65, 0.335 + i * 0.132, -0.9 - i * 0.19, 0.8, 0.15, 0.225, i % 2 ? 0xffde9e : 0xeac087);
+    for (let i = 0; i < 12; i++) {
+        const z = -0.9 - i * 0.19;
+        const y = walkingHeight(-0.65, z) - 0.075;
+        box(-0.65, y, z, 0.8, 0.15, 0.225, i % 2 ? 0xffde9e : 0xeac087);
+    }
     for (let i = 0; i < 190; i++) {
         const x = rand() * 13 - 6.5,
             z = rand() * 10 - 5.1;
@@ -245,6 +257,16 @@ export function island() {
         if (Math.hypot(x / 6.3, z / 5.15) < 1)
             box(x, height(x, z) + 0.025, z, 0.05, 0.07, 0.05, i % 3 === 0 ? white : yellow);
     }
+    const board = group(cvBoard.x, height(cvBoard.x, cvBoard.z), cvBoard.z);
+    board.rotation.y = 0.52;
+    for (const side of [-1, 1]) box(side * 0.31, 0.55, 0, 0.08, 1.2, 0.1, wood, board);
+    box(0, 0.85, 0, 0.92, 0.86, 0.12, navy, board);
+    box(0, 1.31, 0, 1.04, 0.09, 0.26, red, board);
+    box(0, 0.85, 0.07, 0.68, 0.73, 0.03, white, board);
+    box(-0.16, 1.03, 0.09, 0.18, 0.18, 0.02, teal, board);
+    for (let i = 0; i < 5; i++)
+        box(i < 2 ? 0.12 : 0, 1.08 - i * 0.12, 0.09, i < 2 ? 0.23 : 0.49, 0.04, 0.02, navy, board);
+
     // A striped beacon, lantern gallery, catwalk and keeper's house.
     const tower = group(-0.65, 1.83, -3.45);
     cyl(0, 0.1, 0, 0.99, 1.06, 0.22, navy, 16, tower);
@@ -439,11 +461,15 @@ export function island() {
     scene.add(terrain);
     geos.forEach((g) => g.dispose());
     const walker = group(0, 0, 0, scene);
+    const arms = [-1, 1].map((k) => {
+        const arm = group(0.247 * k, 0.635, 0, walker);
+        box(0, -0.165, 0, 0.13, 0.33, 0.2, yellow, arm);
+        return arm;
+    });
     const legs = [-1, 1].map((k) => {
         const leg = group(k * 0.115, 0.35, 0, walker);
         box(0, -0.155, 0, 0.165, 0.29, 0.17, navy, leg);
         box(0, -0.295, 0.03, 0.18, 0.105, 0.25, wood, leg);
-        box(0.247 * k, 0.47, 0, 0.13, 0.33, 0.2, yellow, walker);
         return leg;
     });
     cyl(0, 0.48, 0, 0.21, 0.24, 0.42, yellow, 8, walker);
@@ -476,5 +502,5 @@ export function island() {
     }
     wings.visible = false;
     walker.visible = false;
-    return { scene, walker, legs, wings, anim };
+    return { scene, walker, legs, arms, wings, anim };
 }

@@ -163,9 +163,11 @@ export const projects = data.projects.map((p, i) => {
     };
 });
 export type Project = (typeof projects)[number];
+export const cvBoard = { x: 0.38, z: 4.55, title: 'Preview CV', place: 'Pier' };
 export const stops = [
     ...projects.map((p) => ({ x: p.x, z: p.z, title: p.title, place: p.place })),
     { x: -0.65, z: -3.45, title: 'Contact', place: 'Lighthouse' },
+    cvBoard,
 ];
 export const pages = ['projects', 'experience', 'skills', 'about', 'contact'];
 export const filters = ['All', 'Professional', 'Personal', 'Healthcare'];

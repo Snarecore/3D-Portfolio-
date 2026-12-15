@@ -736,7 +736,7 @@
     .touch-pad {
         display: block;
         position: absolute;
-        bottom: 109px;
+        bottom: max(128px, calc(3% + 115px));
         left: 16px;
         right: 16px;
         height: 112px;
@@ -798,7 +798,7 @@
         min-height: 37px;
     }
     .touch-pad {
-        bottom: 54px;
+        bottom: 96px;
     }
     .minimap {
         top: 60px;

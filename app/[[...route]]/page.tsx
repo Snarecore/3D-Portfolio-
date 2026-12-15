@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import { profile, projects, work, skills, filters, slugRoutes, name, Project } from '../../content';
 import { Nav, Logo, Clock, CopyEmail } from '../../components/Navigation';
-import { Home, CV } from '../../components/Home';
+import { CV } from '../../components/CV';
+import { Home } from '../../components/Home';
 import World from '../../components/World';
 import Arrival from '../../components/Arrival';
 import { Demo } from '../../components/Demo';

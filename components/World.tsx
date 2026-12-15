@@ -30,7 +30,8 @@ import {
     Move3D,
     Maximize2,
 } from 'lucide-react';
-import { projects, stops, profile, pages } from '../content';
+import { CVPreview } from './CV';
+import { cvBoard, projects, stops, profile, pages } from '../content';
 import type { Commands, Flight, Mode } from './engine';
 import { Demo } from './Demo';
 
@@ -55,6 +56,7 @@ export default function World({ full = false }: { full?: boolean }) {
         [help, setHelp] = useState(false),
         [ready, setReady] = useState(false),
         [error, setError] = useState(false);
+    const [cvOpen, setCvOpen] = useState(false);
     const [preview, setPreview] = useState(false);
     const [sound, setSound] = useState(false),
         [volume, setVolume] = useState(0.45),
@@ -85,6 +87,10 @@ export default function World({ full = false }: { full?: boolean }) {
         } catch {}
     }
     function visit(i: number) {
+        if (stops[i] === cvBoard) {
+            setCvOpen(true);
+            return;
+        }
         setPreview(false);
         setSelected(i);
         cmd.current.selected = i;
@@ -123,11 +129,11 @@ export default function World({ full = false }: { full?: boolean }) {
     useEffect(() => {
         const c = cmd.current;
         c.reduce = reduce;
-        c.paused = menu || help || finish || selected >= 0;
+        c.paused = cvOpen || menu || help || finish || selected >= 0;
         soundLevel.current = sound ? volume : 0;
         if (c.paused) c.keys.clear();
         if (menu || help || selected >= 0 || finish) panel.current?.focus({ preventScroll: true });
-    }, [menu, help, finish, selected, reduce, sound, volume]);
+    }, [cvOpen, menu, help, finish, selected, reduce, sound, volume]);
     useEffect(() => {
         let active = true,
             stop: (() => void) | undefined;
@@ -198,7 +204,7 @@ export default function World({ full = false }: { full?: boolean }) {
         if (!full) return;
         const c = cmd.current;
         function key(e: KeyboardEvent) {
-            if (e.altKey || e.metaKey || e.ctrlKey) return;
+            if (cvOpen || e.altKey || e.metaKey || e.ctrlKey) return;
             const k = e.key.toLowerCase();
             if (k === 'tab' && c.paused && panel.current) {
                 const nodes = Array.from(
@@ -261,7 +267,7 @@ export default function World({ full = false }: { full?: boolean }) {
             window.removeEventListener('keyup', release);
             window.removeEventListener('blur', blur);
         };
-    }, [full, mode, near, menu, help, selected, finish, ready, error]);
+    }, [cvOpen, full, mode, near, menu, help, selected, finish, ready, error]);
     const race = mode === 'race',
         moving = mode === 'walk' || mode === 'fly' || race;
     const current = projects[selected],
@@ -286,6 +292,7 @@ export default function World({ full = false }: { full?: boolean }) {
     }
     return (
         <div className={full ? 'world' : 'mini-world'}>
+            {cvOpen && <CVPreview onClose={() => setCvOpen(false)} />}
             <div
                 className={
                     'scene ' +
@@ -305,7 +312,9 @@ export default function World({ full = false }: { full?: boolean }) {
                             onClick={() => visit(i)}
                             aria-label={s.title}
                         >
-                            {i === projects.length ? (
+                            {s === cvBoard ? (
+                                'CV'
+                            ) : i === projects.length ? (
                                 <Flag size={15} />
                             ) : seen.includes(i) ? (
                                 <Check size={16} />
@@ -314,7 +323,7 @@ export default function World({ full = false }: { full?: boolean }) {
                             )}
                             <span>{s.title}</span>
                         </button>
-                    ) : (
+                    ) : s === cvBoard ? null : (
                         <Link
                             href={projects[i] ? '/projects/' + projects[i].slug : '/contact'}
                             className="point"
@@ -483,7 +492,12 @@ export default function World({ full = false }: { full?: boolean }) {
                                         <div className="map-list">
                                             {stops.map((s, i) => (
                                                 <button onClick={() => visit(i)} key={i}>
-                                                    {i === projects.length ? '⚑' : i + 1} {s.title}
+                                                    {s === cvBoard
+                                                        ? ''
+                                                        : i === projects.length
+                                                          ? '⚑'
+                                                          : i + 1}{' '}
+                                                    {s.title}
                                                 </button>
                                             ))}
                                         </div>
