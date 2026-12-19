@@ -6,6 +6,8 @@ html:has(.cv-preview[open]) {
     gap: 7px;
 }
 .cv-preview {
+    /* The homepage intro passes pointer events through to the 3D island. */
+    pointer-events: auto;
     margin: auto;
     width: min(960px, 96vw);
     height: 92dvh;

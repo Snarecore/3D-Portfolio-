@@ -48,6 +48,7 @@ export function CVPreview({ onClose }: { onClose: () => void }) {
     useEffect(() => {
         const el = dialog.current!;
         el.showModal();
+        scroll.current?.focus({ preventScroll: true });
         return () => el.close();
     }, []);
 
