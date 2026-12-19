@@ -309,6 +309,9 @@ nav a[aria-current]::after {
     gap: 12px;
     flex-wrap: wrap;
 }
+.buttons > .btn {
+    min-height: 44px;
+}
 .btn {
     display: inline-flex;
     border-radius: 40px;
