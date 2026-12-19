@@ -7,11 +7,14 @@ import './home.css';
 import './gallery.css';
 import './arrival.css';
 import type { Metadata } from 'next';
-import { name, profile } from '../content';
+import { name } from '../content';
+import { site } from './seo';
+
 export const metadata: Metadata = {
-    title: 'Majba-Portfolio',
-    description: profile.bio,
-    openGraph: { title: name, description: profile.bio, type: 'website' },
+    metadataBase: site,
+    authors: [{ name, url: site.href }],
+    creator: name,
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (

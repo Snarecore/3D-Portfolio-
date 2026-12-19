@@ -1,27 +1,11 @@
 'use client';
-import { preferences } from './preferences';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Box, SkipForward } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { name, projects } from '../content';
 
 export default function Arrival() {
     const dialog = useRef<HTMLDialogElement>(null);
-    useEffect(() => {
-        const el = dialog.current!;
-        try {
-            if (
-                sessionStorage.getItem('arrived') ||
-                location.hash ||
-                matchMedia('(prefers-reduced-motion: reduce)').matches ||
-                preferences.getItem('motion') === 'reduced'
-            )
-                return;
-            el.showModal();
-            el.focus({ preventScroll: true });
-            sessionStorage.setItem('arrived', 'yes');
-        } catch {}
-    }, []);
     function close() {
         dialog.current?.close();
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -63,7 +47,9 @@ export default function Arrival() {
                     <small>Software Engineer · Dhaka, BD</small>
                 </div>
             </dialog>
-            <button onClick={() => dialog.current?.showModal()}>Replay intro</button>
+            <button aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+                View intro
+            </button>
         </>
     );
 }

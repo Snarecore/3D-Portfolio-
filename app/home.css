@@ -257,54 +257,9 @@
     font-weight: 600;
     padding-block: 10px;
 }
-.career,
 .study {
     border-top: 1px solid var(--line);
     align-items: start;
-}
-.career .btn {
-    margin-top: 28px;
-}
-.job-list details {
-    border-bottom: 1px solid var(--line);
-}
-.job-list summary {
-    position: relative;
-    padding: 28px 38px 28px 0;
-    list-style: none;
-}
-.job-list details:first-child summary {
-    padding-top: 0;
-}
-.job-list small {
-    margin-bottom: 10px;
-}
-.job-list summary p {
-    font-size: 16px;
-    margin-top: 8px;
-}
-.job-list summary svg {
-    position: absolute;
-    right: 0;
-    top: calc(50% - 12px);
-    transition: transform 0.25s;
-}
-.job-list details[open] summary svg {
-    transform: rotate(45deg);
-    color: var(--orange);
-}
-.job-list details > p {
-    font-size: 16px;
-    margin: -8px 0 14px;
-    max-width: 60ch;
-}
-.job-list details > div {
-    font-size: 14px;
-    margin-bottom: 28px;
-    font-weight: 600;
-}
-.job-list a {
-    margin-top: 28px;
 }
 .toolkit {
     background: var(--tint);
@@ -606,19 +561,6 @@
     }
     .archive-row h3 {
         font-size: 19px;
-    }
-    .career .btn {
-        margin-top: 20px;
-    }
-    .job-list summary {
-        padding-block: 22px;
-    }
-    .job-list summary p {
-        font-size: 14px;
-        margin-top: 8px;
-    }
-    .job-list details > p {
-        font-size: 15px;
     }
     .tool-row {
         padding-top: 24px;

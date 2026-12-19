@@ -31,7 +31,8 @@ import {
     Copy,
 } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { name, profile, projects, skills, work, type Project } from '../../content';
+import { name, profile, projects, skills, type Project } from '../../content';
+import { ExperienceTimeline } from '../ExperienceTimeline';
 import { logos } from '../skillIcons';
 import { Demo } from '../Demo';
 import { detail, guideIndex, isCharacter, secret, stops, treasureIndex } from './atlas';
@@ -170,18 +171,7 @@ function Entries({ index, visit, seen }: Omit<Props, 'fly'>) {
         case '/skills':
             return <SkillGroups />;
         case '/experience':
-            return (
-                <ol className="career-stops">
-                    {work.map((job) => (
-                        <li key={job.company}>
-                            <time>{job.duration}</time>
-                            <h3>{job.title}</h3>
-                            <div>{job.company}</div>
-                            <TechTags items={job.tags} />
-                        </li>
-                    ))}
-                </ol>
-            );
+            return <ExperienceTimeline />;
         case '/#education':
             return (
                 <div className="study-notes">

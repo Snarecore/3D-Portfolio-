@@ -1,45 +1,61 @@
 {
     "experiences": [
-      {
-        "title": "Jr. Software Engineer",
-        "company": "Qligence Limited",
-        "location": "Dhanmondi, Dhaka",
-        "duration": "February 2025 – Present",
-        "summary": "I build the buyer and seller sides of an online marketplace. My work includes real-time notifications and React components that both sides share.",
-        "tags": ["React", "Redux", "REST APIs", "Figma", "Agile"],
-        "responsibilities": [
-          "Developed an e-commerce website for users and sellers with real-time notifications.",
-          "Integrated RESTful APIs for dynamic data fetching and updates.",
-          "Built reusable React components and implemented state management with Redux.",
-          "Applied Agile methodology for rapid feature delivery and collaboration.",
-          "Designed mobile-first responsive user interfaces using Figma."
-        ]
-      },
-      {
-        "title": "MERN Stack Developer",
-        "company": "Code Prophet",
-        "location": "Nirala, Khulna",
-        "duration": "July 2024 – December 2024",
-        "summary": "I worked on healthcare and society management apps, connecting interfaces to APIs and keeping shared data in sync across pages.",
-        "tags": ["MongoDB", "Express.js", "React", "Node.js", "UI/UX"],
-        "responsibilities": [
-          "Contributed to healthcare and society management web applications.",
-          "Enhanced UI/UX and managed global state.",
-          "Integrated APIs and collaborated with cross-functional teams under senior guidance."
-        ]
-      },
-      {
-        "title": "Support Mentor",
-        "company": "Shikhbe Shobai",
-        "location": "Mirpur, Dhaka",
-        "duration": "October 2023 – June 2024",
-        "summary": "I reviewed students’ code and helped them trace bugs in their websites while they learned the fundamentals of web development.",
-        "tags": ["Mentoring", "Code Review", "Debugging", "Web Dev"],
-        "responsibilities": [
-          "Provided guidance on web development fundamentals.",
-          "Reviewed student code and suggested improvements.",
-          "Helped students identify and fix bugs for smoother website performance."
-        ]
-      }
+        {
+            "company": "WEBNS Technology Ltd.",
+            "mark": "webns",
+            "type": "Full-time",
+            "mode": "On-site",
+            "city": "Dhaka",
+            "address": "Suite #7-B, Chandrashila Suvastu Tower, 69, 1 Panthapath Rd, Dhaka 1205",
+            "roles": [
+                { "title": "Mid-Level Software Engineer", "start": "2026-10", "end": null }
+            ]
+        },
+        {
+            "company": "Qligence Limited",
+            "mark": "qligence",
+            "type": "Full-time",
+            "mode": "On-site",
+            "city": "Dhaka",
+            "address": "Safura Green, 761 Satmasjid Road, Dhaka 1207",
+            "roles": [
+                { "title": "Mid-Level Software Engineer", "start": "2026-04", "end": "2026-09" },
+                { "title": "Junior Software Engineer", "start": "2025-02", "end": "2026-03" }
+            ],
+            "tags": ["TanStack", "React", "Redux", "REST APIs", "Figma"],
+            "highlights": [
+                "Built marketplace features for buyers and sellers, including real-time notifications.",
+                "Designed mobile layouts in Figma and built reusable React components for both sides of the marketplace.",
+                "Connected the interface to REST APIs and managed shared state with Redux."
+            ]
+        },
+        {
+            "company": "Code Prophet",
+            "mark": "prophet",
+            "type": "Full-time",
+            "mode": "On-site",
+            "city": "Khulna",
+            "address": "House #48, Nirala R/A 9241, in front of Nirala Mosque, Khulna",
+            "roles": [
+                { "title": "MERN Stack Developer", "start": "2024-07", "end": "2024-12" }
+            ],
+            "tags": ["Bootstrap", "React", "Node.js", "Express.js", "MongoDB"],
+            "highlights": [
+                "Worked on healthcare and society management applications.",
+                "Connected pages to APIs and kept shared data in sync as users moved between screens."
+            ]
+        },
+        {
+            "company": "Shikhbe Shobai",
+            "mark": "shobai",
+            "type": "Internship",
+            "mode": "On-site",
+            "city": "Dhaka",
+            "address": "Mirpur, Dhaka, Bangladesh",
+            "roles": [
+                { "title": "Frontend Developer", "start": "2023-10", "end": "2024-03" }
+            ],
+            "highlights": ["Identified bugs and helped resolve issues on client websites."]
+        }
     ]
-  }
+}

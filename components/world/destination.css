@@ -221,43 +221,11 @@
     width: 15px;
     height: 15px;
 }
-.career-stops {
-    padding-left: 6px;
-}
-.career-stops > li {
-    position: relative;
-    padding: 0 0 24px 22px;
-    margin: 0;
-    border-left: 1px solid var(--line);
-    font-size: 14px;
-}
-.career-stops > li:last-child {
-    padding-bottom: 0;
-    border-color: transparent;
-}
-.career-stops > li:before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 6px;
-    width: 11px;
-    height: 11px;
-    background: var(--orange);
-    border: 2px solid var(--paper);
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px var(--line);
-}
-.career-stops time,
 .profile-line,
 .visit-progress {
     font: 12px var(--mono);
     color: var(--muted);
 }
-.career-stops h3 {
-    margin: 6px 0 3px;
-    color: var(--ink);
-}
-.career-stops .tech-tags,
 .profile-line {
     margin-top: 10px;
 }

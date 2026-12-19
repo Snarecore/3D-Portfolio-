@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" fill="none">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ff8e4e"/>
+      <stop offset="1" stop-color="#ffd995"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#92beb5"/>
+      <stop offset="1" stop-color="#92beb5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="glass" width="7" height="8" patternUnits="userSpaceOnUse">
+      <rect width="4" height="5" fill="#fff3cf" opacity=".7"/>
+    </pattern>
+    <pattern id="floors" width="30" height="7" patternUnits="userSpaceOnUse">
+      <rect width="30" height="4" fill="#275654"/>
+    </pattern>
+    <g id="tree">
+      <path d="M0 0v-17" stroke="#215453" stroke-width="3"/>
+      <ellipse cy="-17" rx="9" ry="13" fill="#428076"/>
+      <path d="M0-30a9 13 0 0 1 0 26z" fill="#25605b"/>
+    </g>
+    <g id="bank">
+      <use href="#tree"/><use href="#tree" transform="translate(12) scale(.7)"/>
+      <use href="#tree" transform="translate(25) scale(1.15)"/>
+      <use href="#tree" transform="translate(40) scale(.8)"/>
+    </g>
+  </defs>
+  <circle cx="285" cy="118" r="78" fill="#ffaf61" opacity=".1"/>
+  <circle cx="285" cy="118" r="63" fill="url(#sun)"/>
+  <path stroke="#d6be96" stroke-width="2" stroke-linecap="round" opacity=".7" d="M68 81h54m-30-6h36M324 65h36m-9 6h52M11 129h62"/>
+  <path d="M12 180C19 126 87 129 100 103S90 56 67 73c-25 20 7 63 54 17S254-12 371 37" stroke="#e87642" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <g transform="translate(397 42) rotate(16)">
+    <path fill="#d74522" d="m-19-13 44 11-39 13 2-10z"/>
+    <path d="M-19-13 25-2-12 1z" fill="#ff9257"/>
+    <path d="M-12 1 25-2-5 5l-9 6z" fill="#ad402a"/>
+  </g>
+  <path fill="#a4bfb3" opacity=".65" d="M18 179v-21h21v-11h18v-27h18v19h16v-13h13v14h11v-19h18V96h20v29h21v-10h39v-12h18V88h12v37h14v-8h27V98h24v-9h15v33h21v-13h21v14h16v15h12v-14h17v18h24v16h19v21Z"/>
+  <path fill="#67968a" d="M38 177v-20h11v-24h24v18h20v-21h36v-22h16v21h12v-18h40V92h18v51h22v-15h32v8h26v-24h20v38h22v-24h15v-18h13v35h28v-9h11v20h28v23Z"/>
+  <path fill="url(#glass)" d="M54 139h17v19H54zm145-42h11v35h-11zm99 19h14v28h-14zm91 32h8v14h-8z"/>
+  <path stroke="#275654" stroke-width="2" d="M178 65V27m7 39V42m81 65V81m119 48V96"/>
+  <path fill="#285b57" d="M142 179V67l37-14 15 8v118zm100 0v-77h10v-8h20v8h10v77z"/>
+  <path fill="#76aea1" d="M142 67l37-14v126h-37zm100 35h28v77h-28z"/>
+  <path fill="url(#glass)" d="M146 71l28-10v104h-28zm100 37h21v55h-21z"/>
+  <path fill="#f1ce93" d="M93 179v-75l36-1v76zm208 0v-36h24v-13h43v49z"/>
+  <path fill="#356766" d="M118 104h15v75h-15zm231 25h19v50h-19zm21-13h30v60h-30z"/>
+  <path fill="url(#floors)" d="M93 106h25v70H93zm233 30h23v39h-23z"/>
+  <path fill="#ef895a" d="M89 101h45v5H89zm97 74v-48h40v48zm135-48h49v6h-49z"/>
+  <path fill="#f7dfad" d="M186 132h30v44h-30z"/>
+  <path fill="url(#floors)" d="M188 136h25v39h-25z"/>
+  <path fill="url(#glass)" d="M374 122h20v40h-20z"/>
+  <g transform="translate(0 180)">
+    <use href="#bank" x="28"/><use href="#bank" x="72"/><use href="#bank" x="119"/>
+    <use href="#bank" x="163"/><use href="#bank" x="216"/><use href="#bank" x="261"/>
+    <use href="#bank" x="305"/><use href="#bank" x="360"/><use href="#bank" x="400"/>
+    <path d="M1 2Q27-17 78-12t57-3q40-17 90 4 36-11 66 1 40-14 93 1 43-12 87 11z" fill="#184b46"/>
+  </g>
+  <path fill="url(#water)" d="M0 183h480l-65 8 15 10-102 4-86 22-75-11-123-14 24-11z"/>
+  <path stroke="#458578" stroke-width="2" opacity=".55" stroke-linecap="round" d="M37 187h46m40 12h83m-67 8h33m10-16h57m108 4h36m-5-8h53m-178 29h46"/>
+  <path stroke="#fb9757" stroke-width="3" stroke-linecap="round" d="M255 187h65m-49 7h35m-41 7h24m-9 6h20"/>
+  <path fill="#143e3a" d="m75 192 57 1-8 7H85z"/>
+  <path stroke="#173f3b" stroke-width="2" d="M104 193v-42"/>
+  <path fill="#fff4d2" d="m101 158-19 31h19z"/>
+  <path fill="#fa6935" d="m107 151 22 38h-22z"/>
+  <path stroke="#255953" stroke-width="2" stroke-linecap="round" d="M241 62q6-2 10 4 1-7 8-8m5 16q4-1 7 3 1-5 6-6m-48 8q4-1 7 3 1-5 6-6"/>
+</svg>

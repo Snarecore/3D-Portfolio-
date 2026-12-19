@@ -57,7 +57,14 @@ export function Gallery({ title, screens }: Props) {
                 onClick={() => dialog.current?.showModal()}
                 {...swipe}
             >
-                <Image unoptimized width={1440} height={934} src={current.src} alt={label} />
+                <Image
+                    unoptimized
+                    loading="eager"
+                    width={1440}
+                    height={934}
+                    src={current.src}
+                    alt={label}
+                />
                 <span>
                     <Maximize2 size={18} />
                 </span>
@@ -71,7 +78,7 @@ export function Gallery({ title, screens }: Props) {
                         title={caption}
                         onClick={() => select(i)}
                     >
-                        <Image width={140} height={91} src={src} alt="" />
+                        <Image width={140} height={91} src={src} alt="" loading="eager" />
                     </button>
                 ))}
             </div>

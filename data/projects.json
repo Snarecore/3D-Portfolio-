@@ -3,6 +3,7 @@
     {
       "id": 6,
       "title": "Bazaarbound",
+      "searchDescription": "See how Majba built a React dashboard for Bazaarbound where marketplace sellers manage product listings, track orders and review sales.",
       "description": "Bazaarbound is a modern multivendor e-commerce platform built with React. It enables vendors to register, manage product listings, analyze sales, and handle orders easily. Customers can browse products, compare vendors, add to cart, and enjoy a seamless checkout experience across devices.",
       "imgPath": "bazaarbound.png",
       "category": "industrial",
@@ -13,6 +14,7 @@
     {
       "id": 7,
       "title": "Delta Hospital",
+      "searchDescription": "Explore Majba’s work on Delta Hospital’s patient portal, appointment forms, admin dashboard and chat assistant, from staff interviews to implementation.",
       "description": "Delta Hospital is a comprehensive hospital management system offering secure patient portals, appointment scheduling, real-time updates, advanced records, and integrated billing. Doctors and patients get quick access to data and administrators can track resources, schedules, and reports efficiently.",
       "imgPath": "delta.png",
       "category": "industrial",
@@ -23,6 +25,7 @@
     {
       "id": 8,
       "title": "North End",
+      "searchDescription": "See the Next.js website and content dashboard Majba built for North End Coffee Shop, with responsive menus and cafe locations powered by REST APIs.",
       "description": "Developed a responsive front-end using Next.js and Tailwind CSS for North End Coffee Shop. Connected REST APIs to fetch and show dynamic content throughout the site. Built a user-friendly admin dashboard for content management, following client requirements and UX best practices.",
       "imgPath": "north.png",
       "category": "industrial",
@@ -33,6 +36,7 @@
     {
       "id": 9,
       "title": "Nextfio",
+      "searchDescription": "Browse Nextfio’s responsive company website. See how Majba used Tailwind CSS to present services and contact information across screen sizes.",
       "description": "Company website developed with a clean, modern layout and fully responsive design for all devices. Features Home, About, Services, and Contact pages to present information clearly and engage visitors effectively.",
       "imgPath": "nextfio.png",
       "category": "industrial",
@@ -43,6 +47,7 @@
     {
       "id": 1,
       "title": "News-Wave",
+      "searchDescription": "Explore News-Wave, Majba’s React news reader with Firebase authentication. See the news feed and how readers sign in with Google or GitHub.",
       "description": "News-Wave is a React-Firebase app with secure login using Google and GitHub, improving both security and usability. Users get robust account protection and swift access to news features, merging convenience and safety within a single authentication system.",
       "imgPath": "newsWave.png",
       "category": "personal",
@@ -53,6 +58,7 @@
     {
       "id": 2,
       "title": "Donation Campaign",
+      "searchDescription": "Explore Majba’s donation campaign app. See how React and Chart.js turn campaign data into interactive charts for tracking donations.",
       "description": "Built a React app utilizing ES6 and Tailwind CSS, including Home and Statistics pages. Statistics feature interactive Chart.js visualizations for donation data from JSON, helping users grasp donation patterns. Demonstrates skills in React, JS, data visualization, and secure data handling.",
       "imgPath": "donation.png",
       "category": "personal",
@@ -63,6 +69,7 @@
     {
       "id": 3,
       "title": "Recursive-Partition",
+      "searchDescription": "Try Majba’s recursive layout tool built with React. Split a canvas into rows and columns, subdivide sections and remove individual blocks.",
       "description": "A dynamic React tool where users split a canvas horizontally or vertically into infinite sections via 'H' and 'V'. Each section can be independently removed for full control. The interface is powered by recursive partitioning logic for deep customization.",
       "imgPath": "partition.png",
       "category": "personal",
@@ -73,6 +80,7 @@
     {
       "id": 4,
       "title": "Career-Hub",
+      "searchDescription": "Explore Career-Hub, Majba’s React job application project. Follow the flow from searching vacancies to reviewing applications and statistics.",
       "description": "A complete job application system letting users explore listings, view details, and apply seamlessly. Features Home, Jobs, Applied Jobs, and Statistics. Securely stores applicant data for privacy, designed for an optimized application process and user-friendly experience.",
       "imgPath": "career.png",
       "category": "personal",
@@ -83,6 +91,7 @@
     {
       "id": 5,
       "title": "Doctor-Hub",
+      "searchDescription": "See how Majba built Doctor-Hub, a responsive healthcare information site using React, Tailwind CSS and Framer Motion.",
       "description": "Doctor-Hub is a responsive single-page React application with Tailwind CSS. Animations via Framer Motion create an engaging experience. The design adapts seamlessly across devices, featuring modern transitions and interactive components for a polished and user-friendly interface.",
       "imgPath": "patient.png",
       "category": "personal",
@@ -93,6 +102,7 @@
     {
       "id": 10,
       "title": "Fashion Time",
+      "searchDescription": "Explore Majba’s Next.js storefront and admin panel for Fashion Time, including product filters, coupon checks, payments and order tracking.",
       "description": "An independent fashion store with a customer storefront and an admin panel. Shoppers can filter collections, choose a size, apply coupons and track their orders.",
       "category": "personal",
       "ghLink": "",

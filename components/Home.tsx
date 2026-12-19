@@ -6,7 +6,6 @@ import {
     ArrowUpRight,
     Box,
     MapPin,
-    Plus,
     Mail,
     Gamepad2,
     Clapperboard,
@@ -19,7 +18,8 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { logos } from './skillIcons';
 import { technologies, tools } from '../data/skills.json';
 import { Portrait } from './Portrait';
-import { profile, projects, work } from '../content';
+import { profile, projects } from '../content';
+import { Experience } from './Experience';
 import { CV } from './CV';
 import World from './World';
 import { Clock, CopyEmail } from './Navigation';
@@ -77,13 +77,13 @@ function Hero() {
                             <i /> {profile.role}
                         </div>
                         <h1>
-                            Kazi Ziaur
+                            Kazi Ziaur{' '}
                             <br />
                             Rahman <em>Majba.</em>
                         </h1>
                         <p>
-                            I build web apps with React, Next.js and TypeScript. My work helps shop
-                            owners manage orders and patients book appointments.
+                            I build web apps with React, Next.js and TypeScript in Dhaka, Bangladesh.
+                            My work helps shop owners manage orders and patients book appointments.
                         </p>
                         <div className="buttons">
                             <a className="btn primary" href="#projects">
@@ -150,7 +150,7 @@ function SelectedWork() {
                         width={1440}
                         height={934}
                         sizes="(max-width:760px) 89vw, 700px"
-                        alt={fashion.screens[0].caption}
+                        alt={fashion.title + ' — ' + fashion.screens[0].caption}
                     />
                 </Link>
                 <div>
@@ -267,42 +267,6 @@ function Workshop() {
                 ))}
             </section>
         </>
-    );
-}
-
-function Experience() {
-    return (
-        <section className="container-x chapter split-layout career" id="experience">
-            <div>
-                <h2>
-                    Experience<em>.</em>
-                </h2>
-                <p>
-                    I started out helping students debug their first websites. Since then, I’ve
-                    worked on healthcare software in Khulna and e-commerce in Dhaka.
-                </p>
-                <CV />
-            </div>
-            <div className="job-list">
-                {work.map((job, i) => (
-                    <details key={job.company} open={i === 0}>
-                        <summary>
-                            <small>{job.duration}</small>
-                            <h3>{job.company}</h3>
-                            <p>
-                                {job.title} · {job.location}
-                            </p>
-                            <Plus />
-                        </summary>
-                        <p>{job.summary}</p>
-                        <div>{job.tags.join(' · ')}</div>
-                    </details>
-                ))}
-                <Link href="/experience" className="text-link">
-                    Full experience <ArrowRight />
-                </Link>
-            </div>
-        </section>
     );
 }
 

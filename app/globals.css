@@ -509,52 +509,17 @@ nav a[aria-current]::after {
     margin: 18px 0 22px;
 }
 article p,
-.detail p,
-.timeline p {
+.detail p {
     font-size: 18px;
     margin: 16px 0 24px;
-}
-.timeline details {
-    border-top: 1px solid var(--line);
-    padding: 28px 0;
-}
-.timeline summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    list-style: none;
 }
 summary::-webkit-details-marker {
     display: none;
 }
-.timeline h3 {
-    margin: 12px 0 6px;
-}
-.timeline small,
 .inner small,
 .project-info small,
 .project-head small {
     color: var(--muted);
-}
-.timeline p {
-    margin: 0;
-    font-size: 16px;
-}
-.timeline svg {
-    transition: transform 0.3s;
-}
-.timeline details[open] svg {
-    transform: rotate(45deg);
-}
-.timeline ul {
-    list-style: disc;
-    margin: 18px 0 0 20px;
-}
-.timeline li {
-    padding: 3px;
-}
-.timeline + .btn {
-    margin-top: 24px;
 }
 footer {
     border-top: 1px solid var(--line);

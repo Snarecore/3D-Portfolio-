@@ -546,7 +546,8 @@
         padding: 35px 0;
     }
     .bio-page .zia-portrait {
-        position: static;
+        position: relative;
+        top: auto;
         max-width: 340px;
         margin-inline: auto;
     }
@@ -555,12 +556,8 @@
         padding-inline: 15px;
         gap: 6px;
     }
-    .timeline h3 {
-        font-size: 23px;
-    }
     article p,
-    .detail p,
-    .timeline p {
+    .detail p {
         font-size: 16px;
     }
     .demo p {

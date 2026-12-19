@@ -7,39 +7,41 @@ import {
     ArrowLeft,
     MapPin,
     Box,
-    Plus,
     Mail,
     Phone,
     Images,
 } from 'lucide-react';
-import { profile, projects, work, skills, filters, slugRoutes, name, Project } from '../../content';
+import { profile, projects, skills, filters, slugRoutes, name, Project } from '../../content';
 import { Nav, Logo, Clock, CopyEmail } from '../../components/Navigation';
 import { CV } from '../../components/CV';
 import { Portrait } from '../../components/Portrait';
+import { Experience } from '../../components/Experience';
 import { Home } from '../../components/Home';
 import World from '../../components/World';
 import Arrival from '../../components/Arrival';
 import { Demo } from '../../components/Demo';
 import { Gallery } from '../../components/Gallery';
+import { pageMetadata, structuredData } from '../seo';
 type Props = { params: Promise<{ route?: string[] }> };
 export function generateStaticParams() {
     return ['', ...slugRoutes].map((path) => ({ route: path ? path.split('/') : [] }));
 }
 export const dynamicParams = false;
 export async function generateMetadata({ params }: Props) {
-    const path = (await params).route || [];
-    const project = projects.find((p) => p.slug === path[1]);
-    return { description: project?.description || profile.bio };
+    const route = (await params).route?.join('/') ?? '';
+    if (route && !slugRoutes.includes(route)) notFound();
+    return pageMetadata(route);
 }
 function Cards({ items }: { items: Project[] }) {
     return (
         <div className="cards">
-            {items.map((p) => (
+            {items.map((p, index) => (
                 <Link href={'/projects/' + p.slug} className="card" key={p.slug}>
                     <div className="screen-cover">
                         <Image
                             src={p.screens[0].src}
-                            alt={p.screens[0].caption}
+                            alt={p.title + ' — ' + p.screens[0].caption}
+                            loading={index < 3 ? 'eager' : 'lazy'}
                             width={1440}
                             height={934}
                             sizes="(max-width:560px) 90vw, (max-width:870px) 45vw, 425px"
@@ -59,31 +61,6 @@ function Cards({ items }: { items: Project[] }) {
                         Read more <ArrowRight />
                     </span>
                 </Link>
-            ))}
-        </div>
-    );
-}
-function Timeline() {
-    return (
-        <div className="timeline">
-            {work.map((w, i) => (
-                <details key={w.company} open={i === 0}>
-                    <summary>
-                        <div>
-                            <small>{w.duration}</small>
-                            <h3>{w.company}</h3>
-                            <p>
-                                {w.title} · {w.location}
-                            </p>
-                        </div>
-                        <Plus />
-                    </summary>
-                    <ul>
-                        {w.responsibilities.map((r) => (
-                            <li key={r}>{r}</li>
-                        ))}
-                    </ul>
-                </details>
             ))}
         </div>
     );
@@ -168,6 +145,7 @@ function Standard({ path }: { path: string[] }) {
         if (!p) notFound();
         return <ProjectPage p={p} />;
     }
+    if (route === 'experience') return <Experience full />;
     const title = route === 'about' ? 'About me' : route.charAt(0).toUpperCase() + route.slice(1);
     const list = projects.filter(
         (p) =>
@@ -186,7 +164,7 @@ function Standard({ path }: { path: string[] }) {
                     {title}
                     <span>.</span>
                 </h1>
-                {['experience', 'about', 'contact'].includes(route) && <CV />}
+                {['about', 'contact'].includes(route) && <CV />}
             </div>
             {route === 'projects' && (
                 <>
@@ -205,14 +183,6 @@ function Standard({ path }: { path: string[] }) {
                         <small>{list.length} projects</small>
                     </div>
                     <Cards items={list} />
-                </>
-            )}
-            {route === 'experience' && (
-                <>
-                    <Timeline />
-                    <Link className="btn primary" href="/projects">
-                        Browse projects <ArrowRight />
-                    </Link>
                 </>
             )}
             {route === 'skills' && (
@@ -249,16 +219,15 @@ function Standard({ path }: { path: string[] }) {
                     <Portrait />
                     <article>
                         <h2>
-                            Hi, I’m Majba<span>.</span>
+                            Hi, I’m {name}<span>.</span>
                         </h2>
                         <p>
-                            {profile.bio} I work closely with designers and spend a lot of time
-                            debugging, testing and refining layouts.
+                            I go by Majba. I’m a software engineer in Dhaka, Bangladesh. {profile.bio}
                         </p>
                         <p>
-                            My first role was mentoring students at Shikhbe Shobai. I then joined
-                            Code Prophet as a MERN stack developer before moving to Qligence Limited
-                            in Dhaka.
+                            I started as a frontend intern at Shikhbe Shobai, then joined Code Prophet
+                            as a MERN stack developer. At Qligence Limited, I grew from junior to
+                            mid-level software engineer. I now work at WEBNS Technology Ltd. in Dhaka.
                         </p>
                         <h3>Education</h3>
                         <p>
@@ -348,11 +317,27 @@ export default async function Page({ params }: Props) {
     if (route === 'world')
         return (
             <main id="main">
+                <h1 className="sr-only">{name}’s interactive 3D portfolio</h1>
+                <noscript>
+                    <p>
+                        The island needs JavaScript. <Link href="/projects">Browse my projects</Link>
+                        {' '}or <Link href="/">read my portfolio</Link>.
+                    </p>
+                </noscript>
                 <World full />
             </main>
         );
+    const schema = structuredData(route);
     return (
         <>
+            {schema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+                    }}
+                />
+            )}
             <Nav route={route} />
             <main id="main">{route ? <Standard path={path} /> : <Home />}</main>
             <footer>
