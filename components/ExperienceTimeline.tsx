@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Building2, ChevronDown, MapPin } from 'lucide-react';
 import { work } from '../content';
+import { dhakaMonth, tenure } from './tenure';
 import styles from './experience.module.css';
 
 type Role = (typeof work)[number]['roles'][number];
@@ -13,38 +14,32 @@ const monthLabel = new Intl.DateTimeFormat('en-US', {
     timeZone: 'UTC',
 });
 
-function monthIndex(date: string) {
-    const [year, month] = date.split('-').map(Number);
-    return year * 12 + month - 1;
+function subscribeToMonth(onChange: () => void) {
+    // Dhaka midnight falls on a UTC hour boundary. Realign after sleep or tab suspension.
+    const hour = 60 * 60 * 1000;
+    let timer: number;
+    function refresh() {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(refresh, hour - (Date.now() % hour));
+        onChange();
+    }
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+        window.clearTimeout(timer);
+        window.removeEventListener('pageshow', refresh);
+        document.removeEventListener('visibilitychange', refresh);
+    };
 }
 
-function tenure(start: string, end: string) {
-    // Both the first and last calendar months count towards the role.
-    const total = monthIndex(end) - monthIndex(start) + 1;
-    const years = Math.floor(total / 12);
-    const months = total % 12;
-    return [
-        years > 0 && `${years} yr${years === 1 ? '' : 's'}`,
-        months > 0 && `${months} mo${months === 1 ? '' : 's'}`,
-    ]
-        .filter(Boolean)
-        .join(' ');
+function OngoingTenure({ start }: { start: string }) {
+    const month = useSyncExternalStore(subscribeToMonth, dhakaMonth, () => '');
+    const duration = month && tenure(start, month);
+    return duration ? <span>{duration}</span> : null;
 }
 
 function RoleDates({ start, end }: Role) {
-    // The page is statically generated. Resolve the ongoing tenure when it is viewed.
-    const [current, setCurrent] = useState('');
-    useEffect(() => {
-        if (!end) {
-            const date = new Intl.DateTimeFormat('sv-SE', {
-                timeZone: 'Asia/Dhaka',
-                year: 'numeric',
-                month: '2-digit',
-            }).format(new Date());
-            setCurrent(date);
-        }
-    }, [end]);
-
     return (
         <span className={styles.dates}>
             <span>
@@ -52,7 +47,7 @@ function RoleDates({ start, end }: Role) {
                 {' – '}
                 {end ? <time dateTime={end}>{monthLabel.format(new Date(end))}</time> : 'Present'}
             </span>
-            {(end || current) && <span>{tenure(start, end || current)}</span>}
+            {end ? <span>{tenure(start, end)}</span> : <OngoingTenure start={start} />}
         </span>
     );
 }
